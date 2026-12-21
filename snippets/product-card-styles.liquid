@@ -64,4 +64,18 @@
       display: none;
     }
   }
+  /* Align purchase controls to the bottom of each mobile collection row. */
+  @media screen and (max-width: 749px) {
+    collection-component .product-grid[product-grid-view='default'] > .product-grid__item {
+      align-self: stretch;
+      height: auto;
+      min-width: 0;
+    }
+
+    collection-component .product-grid[product-grid-view='default'] .product-grid__card > .bb-cardbuy--inline {
+      margin-block-start: auto;
+      flex: 0 0 auto;
+      align-self: stretch;
+    }
+  }
 {% endstylesheet %}

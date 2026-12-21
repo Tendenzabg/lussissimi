@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.55 — 2026-12-21
+- Collezioni mobile (fino a 749 px): allineamento al fondo di ogni riga dei selettori dei formati e dei pulsanti «Купи сега», anche con titoli e prezzi di altezza diversa.
+- CSS limitato alla griglia standard delle collezioni; desktop, schede prodotto e logica di selezione e acquisto invariati.
+- Verifica visiva della bozza salvata a 390 px nella collezione Aromati (BG): pulsanti e selettori allineati. Nessun ordine di prova.
+- Snapshot della bozza Shopify 214435463513: 495 file del tema, 1 modificato rispetto alla v1.54. Nessuna pubblicazione.
+
 ## v1.54 — 2026-12-21
 - Mobile (fino a 749 px): selettori dei formati compatti e sulla stessa riga nelle card delle collezioni e nelle schede prodotto (anche per i collegamenti storici a due formati).
 - Ridotte spaziatura, altezza e dimensioni del testo; preservati prezzi, indicazione della ricarica, stato attivo, azioni touch/hover e stili desktop.
