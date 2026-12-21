@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.51 — 2026-12-21
+- Snapshot completo della bozza Shopify «Lussissimi – Fix selettore formati 21.12.2026» (ID 214435463513), non pubblicata.
+- `templates/product.json`: selettore dei formati aggiornato per collegare più formati tramite `custom.other_formats`, con compatibilità per il riferimento singolo `custom.other_format`.
+- `config/settings_data.json`: allineato il riferimento all'app embed Dostavi.bg alla bozza Shopify.
+- Verifica: tutti i 494 file del tema confrontati per hash Git con v1.50; 492 identici, 2 aggiornati. Non effettuata alcuna pubblicazione Shopify.
+
 ## v1.50 — 2026-12-20
 - Carrello: il pulsante «Преминаване към плащане» ora dice «Поръчай» (`locales/bg.json` → `content.checkout`; maiuscolo via CSS). Pubblicato sul live 214012166489 su richiesta dell'utente.
 - Snapshot del live: tutti i file identici (md5) al tema Shopify 214012166489. Theme Check non disponibile.
