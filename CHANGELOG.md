@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.53 — 2026-12-21
+- Collezioni: i selettori appaiono al passaggio del mouse sul prodotto; il passaggio sui singoli formati aggiorna immediatamente titolo, prezzo localizzato, foto e collegamento del prodotto. Selezione anche con clic/tocco/tastiera.
+- Sincronizzazione delle due form dei formati e del Quick Add quando compatibile; opzioni non acquistabili disabilitate; fallback ai collegamenti storici a due formati.
+- Verifica in anteprima della collezione Aromati su desktop (Modern Man 15/30/70 ml, prezzo, titolo, foto e collegamento) e controllo visivo mobile 390 px. Nessun ordine di prova.
+- Snapshot della bozza Shopify 214435463513: 495 file del tema (3 file modificati e 1 aggiunto rispetto alla v1.52). Nessuna pubblicazione.
+
 ## v1.52 — 2026-12-21
 - `snippets/product-card-formats.liquid`: nelle card delle collezioni mostra tutti i formati del metafield `custom.other_formats` (15, 30, 70 ml dove collegati), con fallback al precedente `custom.other_format`.
 - Selezione del formato disponibile, disabilitazione delle opzioni non acquistabili e stile compatto; pannello inline su display piccoli e touch, overlay su desktop con hover.

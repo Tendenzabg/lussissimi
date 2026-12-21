@@ -203,6 +203,24 @@ export class ProductCard extends ProductCardLink {
 
     this.addEventListener('click', this.navigateToProduct);
 
+    this.addEventListener('change', this.#bbFormatChange);
+    this.addEventListener('pointerover', this.#bbFormatHover);
+    if (this.querySelector('input[data-bb-format]')) {
+      const status = document.createElement('div');
+      status.className = 'visually-hidden';
+      status.setAttribute('data-bb-format-status', '');
+      status.setAttribute('aria-live', 'polite');
+      status.setAttribute('aria-atomic', 'true');
+      if (!this.querySelector('[data-bb-format-status]')) this.append(status);
+      this.#bbFormatInitFrame = requestAnimationFrame(() => {
+        const input = this.querySelector('input[data-bb-format]:checked:not(:disabled)');
+        if (input instanceof HTMLInputElement) {
+          // The original card's Liquid markup is already correct if its own format is selected.
+          if (input.dataset.bbProductId !== this.dataset.productId) this.#applyBbFormat(input, false);
+        }
+      });
+    }
+
     // Preload the next image on the slideshow to avoid white flashes on previewImage
     setTimeout(() => {
       if (this.refs.slideshow?.isNested) {
@@ -214,6 +232,135 @@ export class ProductCard extends ProductCardLink {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('click', this.navigateToProduct);
+    this.removeEventListener('change', this.#bbFormatChange);
+    this.removeEventListener('pointerover', this.#bbFormatHover);
+    cancelAnimationFrame(this.#bbFormatInitFrame);
+    cancelAnimationFrame(this.#bbFormatAnnounceFrame);
+  }
+
+
+  // Collection format radios link separate products, not variants of the original product.
+  // Keep the native buy forms, card display, links and quick-add variant in sync.
+  #bbFormatAnnounceFrame = 0;
+  #bbFormatInitFrame = 0;
+
+  #bbFormatChange = (event) => {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.matches('input[data-bb-format]:checked') && !input.disabled) {
+      this.#applyBbFormat(input, true);
+    }
+  };
+
+  #bbFormatHover = (event) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (min-width: 750px)').matches) return;
+    if (!(event.target instanceof Element)) return;
+    const label = event.target.closest('.bb-cardbuy--overlay .bb-cardbuy__size');
+    const input = label?.querySelector('input[data-bb-format]');
+    if (!(input instanceof HTMLInputElement) || input.disabled || input.checked) return;
+    input.checked = true;
+    this.#applyBbFormat(input, true);
+  };
+
+  #applyBbFormat(input, announce) {
+    const variantId = input.value;
+    const { bbTitle: title, bbUrl: url, bbProductId: productId, bbPriceText: priceText,
+      bbImage: image, bbTransitionImage: transitionImage, bbQuantity: quantity,
+      bbSingleVariant: singleVariant } = input.dataset;
+    if (!variantId || !title || !url || !productId) return;
+
+    for (const radio of this.querySelectorAll('input[data-bb-format]')) {
+      if (radio instanceof HTMLInputElement) radio.checked = radio.value === variantId && !radio.disabled;
+    }
+    for (const qty of this.querySelectorAll('.bb-cardbuy input[name="quantity"]')) qty.value = quantity || '1';
+
+    const alternate = productId !== this.dataset.productId;
+    this.toggleAttribute('data-bb-alternate-format', alternate);
+    this.applyVariantToLinks(variantId, url);
+
+    for (const link of [this.refs.productCardLink, this.refs.cardGalleryLink]) {
+      if (link instanceof HTMLAnchorElement) link.setAttribute('aria-label', title);
+    }
+    const titleLink = this.refs.productTitleLink;
+    const heading = titleLink?.querySelector('[role="heading"], h1, h2, h3, h4, h5, h6, p');
+    if (heading) heading.textContent = title;
+    const zoomTitle = this.querySelector('.product-grid-view-zoom-out--details');
+    if (zoomTitle) zoomTitle.textContent = title;
+
+    // Liquid renders the real storefront price, including sale and unit prices.
+    const template = input.closest('label')?.querySelector('.bb-cardbuy__price-template');
+    if (template instanceof HTMLTemplateElement) {
+      const replacement = template.content.querySelector('[ref="priceContainer"]');
+      const volumeNote = template.content.querySelector('[ref="volumePricingNote"]');
+      for (const price of this.querySelectorAll('product-price')) {
+        const container = price.querySelector('[ref="priceContainer"]');
+        if (container && replacement) {
+          const clone = replacement.cloneNode(true);
+          if (price.dataset.bbSaleFirst === 'false') {
+            const regular = clone.querySelector('.compare-at-price');
+            const sale = clone.querySelector('.price');
+            if (regular && sale) clone.insertBefore(regular, sale);
+          }
+          container.replaceChildren(...clone.childNodes);
+          const oldVolumeNote = price.querySelector('[ref="volumePricingNote"]');
+          oldVolumeNote?.remove();
+          if (volumeNote) container.after(volumeNote.cloneNode(true));
+        }
+      }
+    }
+
+    // Display the actual selected format photo while retaining the original gallery on reset.
+    const gallery = this.refs.cardGallery;
+    const galleryLink = this.refs.cardGalleryLink;
+    if (gallery && galleryLink) {
+      let preview = galleryLink.querySelector('.bb-format-preview-image');
+      if (alternate && image) {
+        if (!(preview instanceof HTMLImageElement)) {
+          preview = document.createElement('img');
+          preview.className = 'bb-format-preview-image';
+          preview.decoding = 'async';
+          galleryLink.append(preview);
+        }
+        preview.alt = title;
+        preview.src = image;
+        gallery.setAttribute('data-bb-alternate-image', '');
+      } else {
+        preview?.remove();
+        gallery.removeAttribute('data-bb-alternate-image');
+      }
+    }
+    if (transitionImage) this.setAttribute('data-featured-media-url', transitionImage);
+
+    const quickAdd = this.refs.quickAdd;
+    if (quickAdd) {
+      const formComponent = quickAdd.querySelector('product-form-component');
+      const quickVariant = formComponent?.querySelector('input[name="id"]');
+      const canSync = singleVariant === 'true' && quickVariant instanceof HTMLInputElement;
+      quickAdd.toggleAttribute('data-bb-format-unsupported', alternate && !canSync);
+      if (canSync) {
+        quickAdd.dataset.productId = productId;
+        quickAdd.dataset.productTitle = title;
+        formComponent.dataset.productId = productId;
+        quickVariant.value = variantId;
+        quickVariant.disabled = false;
+        const productInput = formComponent.querySelector('input[name="product-id"]');
+        if (productInput) productInput.value = productId;
+        const quickQty = formComponent.querySelector('input[name="quantity"]');
+        if (quickQty) quickQty.value = quantity || '1';
+        const addButton = formComponent.querySelector('add-to-cart-component');
+        if (addButton && image) addButton.dataset.productVariantMedia = image;
+      }
+    }
+
+    if (announce) {
+      const status = this.querySelector('[data-bb-format-status]');
+      if (status) {
+        cancelAnimationFrame(this.#bbFormatAnnounceFrame);
+        status.textContent = '';
+        this.#bbFormatAnnounceFrame = requestAnimationFrame(() => {
+          status.textContent = [title, priceText].filter(Boolean).join(' — ');
+        });
+      }
+    }
   }
 
   #preloadNextPreviewImage() {

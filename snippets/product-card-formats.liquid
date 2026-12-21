@@ -1,7 +1,8 @@
 {%- doc -%}
   Renders the hover panel of a collection product card: format pills (e.g. 30 ml / 70 ml, from the
   linked products in `other_formats`, falling back to `other_format`) and a "Buy now" button that adds the chosen
-  variant to the cart and goes straight to checkout. Works without JavaScript (radio inputs + form).
+  variant to the cart and goes straight to checkout. Radio inputs submit without JavaScript;
+  on collections, the product-card component updates the visible format details.
   Two layouts: 'overlay' (over the card image, only on hover-capable devices) and 'inline' (below the
   price, only on touch devices). Hidden when nothing can be bought.
 
@@ -63,10 +64,10 @@
   if bb_other != blank and bb_other_ml < bb_cur_ml
     assign bb_other_first = true
   endif
-  assign bb_check_current = false
-  if product.available
-    assign bb_check_current = true
-  endif
+  assign bb_legacy_selected_id = bb_cur_variant.id
+  unless bb_cur_variant.available
+    assign bb_legacy_selected_id = bb_other_variant.id
+  endunless
 -%}
 
 {%- if bb_can_buy and product.id != blank -%}
@@ -83,17 +84,7 @@
         <fieldset class="bb-cardbuy__sizes bb-cardbuy__sizes--multi">
           <legend class="visually-hidden">{{ 'content.product_card_format' | t }}</legend>
           {%- unless bb_current_found -%}
-            <label class="bb-cardbuy__size">
-              <input
-                type="radio"
-                name="id"
-                value="{{ bb_cur_variant.id }}"
-                aria-label="{{ product.title | escape }}"
-                {% if bb_cur_variant.id == bb_selected_id %}checked{% endif %}
-                {% unless bb_cur_variant.available %}disabled{% endunless %}
-              >
-              <span>{{ 'content.product_card_size_ml' | t: size: bb_cur_ml }}{% if bb_cur_refill %} ↻{% endif %}</span>
-            </label>
+            {% render 'product-card-format-option', format_product: product, format_variant: bb_cur_variant, size_ml: bb_cur_ml, refill: bb_cur_refill, selected_id: bb_selected_id %}
           {%- endunless -%}
           {%- assign bb_seen_formats = '|' -%}
           {%- for bb_format in bb_formats -%}
@@ -104,17 +95,7 @@
                 {%- assign bb_seen_formats = bb_seen_formats | append: bb_format.id | append: '|' -%}
                 {%- assign bb_format_ml = bb_format.metafields.custom.size_ml.value | plus: 0 -%}
                 {%- assign bb_format_refill = bb_format.metafields.custom.is_refill.value -%}
-                <label class="bb-cardbuy__size">
-                  <input
-                    type="radio"
-                    name="id"
-                    value="{{ bb_format_variant.id }}"
-                    aria-label="{{ bb_format.title | escape }}"
-                    {% if bb_format_variant.id == bb_selected_id %}checked{% endif %}
-                    {% unless bb_format_variant.available %}disabled{% endunless %}
-                  >
-                  <span>{{ 'content.product_card_size_ml' | t: size: bb_format_ml }}{% if bb_format_refill %} ↻{% endif %}</span>
-                </label>
+                {% render 'product-card-format-option', format_product: bb_format, format_variant: bb_format_variant, size_ml: bb_format_ml, refill: bb_format_refill, selected_id: bb_selected_id %}
               {%- endunless -%}
             {%- endif -%}
           {%- endfor -%}
@@ -123,52 +104,13 @@
         <fieldset class="bb-cardbuy__sizes">
           <legend class="visually-hidden">{{ 'content.product_card_format' | t }}</legend>
           {%- if bb_other_first -%}
-            <label class="bb-cardbuy__size">
-              <input
-                type="radio"
-                name="id"
-                value="{{ bb_other_variant.id }}"
-                {% if bb_other_available and bb_check_current == false %}
-                  checked
-                {% endif %}
-                {% unless bb_other_available %}
-                  disabled
-                {% endunless %}
-              >
-              <span>{{ 'content.product_card_size_ml' | t: size: bb_other_ml }}{% if bb_other_refill %} ↻{% endif %}</span>
-            </label>
+            {% render 'product-card-format-option', format_product: bb_other, format_variant: bb_other_variant, size_ml: bb_other_ml, refill: bb_other_refill, selected_id: bb_legacy_selected_id %}
           {%- endif -%}
 
-          <label class="bb-cardbuy__size">
-            <input
-              type="radio"
-              name="id"
-              value="{{ bb_cur_variant.id }}"
-              {% if bb_check_current %}
-                checked
-              {% endif %}
-              {% unless product.available %}
-                disabled
-              {% endunless %}
-            >
-            <span>{{ 'content.product_card_size_ml' | t: size: bb_cur_ml }}{% if bb_cur_refill %} ↻{% endif %}</span>
-          </label>
+          {% render 'product-card-format-option', format_product: product, format_variant: bb_cur_variant, size_ml: bb_cur_ml, refill: bb_cur_refill, selected_id: bb_legacy_selected_id %}
 
           {%- unless bb_other_first -%}
-            <label class="bb-cardbuy__size">
-              <input
-                type="radio"
-                name="id"
-                value="{{ bb_other_variant.id }}"
-                {% if bb_other_available and bb_check_current == false %}
-                  checked
-                {% endif %}
-                {% unless bb_other_available %}
-                  disabled
-                {% endunless %}
-              >
-              <span>{{ 'content.product_card_size_ml' | t: size: bb_other_ml }}{% if bb_other_refill %} ↻{% endif %}</span>
-            </label>
+            {% render 'product-card-format-option', format_product: bb_other, format_variant: bb_other_variant, size_ml: bb_other_ml, refill: bb_other_refill, selected_id: bb_legacy_selected_id %}
           {%- endunless -%}
         </fieldset>
       {%- else -%}
@@ -311,6 +253,27 @@
       padding-inline: 0.35rem;
       font-size: 0.75rem;
     }
+  }
+
+  /* Alternate linked format preview: preserve the gallery dimensions and the hover panel. */
+  .card-gallery .bb-format-preview-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--color-background);
+    pointer-events: none;
+  }
+
+  .card-gallery[data-bb-alternate-image] [ref="cardGalleryLink"] > :not(.bb-format-preview-image),
+  product-card[data-bb-alternate-format] .product-badges {
+    visibility: hidden;
+  }
+
+  /* Quick Add is suppressed only if an alternate format cannot safely use the original form. */
+  quick-add-component[data-bb-format-unsupported] {
+    display: none !important;
   }
 
   .bb-cardbuy__size input:checked + span {

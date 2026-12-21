@@ -1,0 +1,44 @@
+{%- doc -%}
+  Renders a linked format radio with a localized price and associated product data for collection cards.
+  @param {object} format_product - Linked product
+  @param {object} format_variant - Selected or first available variant of that product
+  @param {number} size_ml - Format size
+  @param {boolean} refill - Whether the format is a refill
+  @param {number} selected_id - Selected variant ID
+{%- enddoc -%}
+{%- liquid
+  assign format_image = format_variant.featured_image | default: format_product.featured_image
+  assign format_price_text = format_variant.price | money
+  if settings.currency_code_enabled_product_cards
+    assign format_price_text = format_variant.price | money_with_currency
+  endif
+-%}
+<label class="bb-cardbuy__size">
+  <input
+    type="radio"
+    name="id"
+    value="{{ format_variant.id }}"
+    aria-label="{{ format_product.title | escape }}"
+    {% if format_variant.id == selected_id %}checked{% endif %}
+    {% unless format_variant.available %}disabled{% endunless %}
+    {% if template.name == 'collection' %}
+      data-bb-format
+      data-bb-title="{{ format_product.title | escape }}"
+      data-bb-url="{{ format_product.url | escape }}"
+      data-bb-product-id="{{ format_product.id }}"
+      data-bb-price-text="{{ format_price_text | strip_html | escape }}"
+      data-bb-quantity="{{ format_variant.quantity_rule.min | default: 1 }}"
+      data-bb-single-variant="{% if format_product.variants_count == 1 and format_product.requires_selling_plan == false and format_product.selling_plan_groups.size == 0 %}true{% else %}false{% endif %}"
+      {% if format_image != blank %}
+        data-bb-image="{{ format_image | image_url: width: 600 | escape }}"
+        data-bb-transition-image="{{ format_image | image_url: width: 500 | escape }}"
+      {% endif %}
+    {% endif %}
+  >
+  <span>{{ 'content.product_card_size_ml' | t: size: size_ml }}{% if refill %} ↻{% endif %}</span>
+  {%- if template.name == 'collection' -%}
+    <template class="bb-cardbuy__price-template">
+      {% render 'price', product_resource: format_product, show_unit_price: true, show_sale_price_first: true %}
+    </template>
+  {%- endif -%}
+</label>
