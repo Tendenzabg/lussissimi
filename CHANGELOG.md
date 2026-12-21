@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.54 — 2026-12-21
+- Mobile (fino a 749 px): selettori dei formati compatti e sulla stessa riga nelle card delle collezioni e nelle schede prodotto (anche per i collegamenti storici a due formati).
+- Ridotte spaziatura, altezza e dimensioni del testo; preservati prezzi, indicazione della ricarica, stato attivo, azioni touch/hover e stili desktop.
+- Verifica visiva a 390 px: collezione Aromati e scheda Modern Man 30 ml; 15/30/70 ml sulla stessa riga. Nessun ordine di prova.
+- Snapshot della bozza Shopify 214435463513: 495 file del tema, 2 modificati rispetto alla v1.53. Nessuna pubblicazione.
+
 ## v1.53 — 2026-12-21
 - Collezioni: i selettori appaiono al passaggio del mouse sul prodotto; il passaggio sui singoli formati aggiorna immediatamente titolo, prezzo localizzato, foto e collegamento del prodotto. Selezione anche con clic/tocco/tastiera.
 - Sincronizzazione delle due form dei formati e del Quick Add quando compatibile; opzioni non acquistabili disabilitate; fallback ai collegamenti storici a due formati.
