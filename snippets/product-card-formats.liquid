@@ -1,6 +1,6 @@
 {%- doc -%}
   Renders the hover panel of a collection product card: format pills (e.g. 30 ml / 70 ml, from the
-  linked product in the `other_format` metafield) and a "Buy now" button that adds the chosen
+  linked products in `other_formats`, falling back to `other_format`) and a "Buy now" button that adds the chosen
   variant to the cart and goes straight to checkout. Works without JavaScript (radio inputs + form).
   Two layouts: 'overlay' (over the card image, only on hover-capable devices) and 'inline' (below the
   price, only on touch devices). Hidden when nothing can be bought.
@@ -14,6 +14,7 @@
 
 {%- liquid
   assign bb_layout = layout | default: 'overlay'
+  assign bb_formats = product.metafields.custom.other_formats.value
   assign bb_other = product.metafields.custom.other_format.value
   assign bb_cur_variant = product.selected_or_first_available_variant
   assign bb_cur_ml = product.metafields.custom.size_ml.value | plus: 0
@@ -32,6 +33,29 @@
   assign bb_can_buy = false
   if product.available or bb_other_available
     assign bb_can_buy = true
+  endif
+
+  # Prefer the ordered product-reference list when present; keep the two-format legacy path below.
+  assign bb_current_found = false
+  assign bb_selected_id = blank
+  if bb_formats != blank
+    assign bb_can_buy = false
+    if bb_cur_variant.available
+      assign bb_selected_id = bb_cur_variant.id
+      assign bb_can_buy = true
+    endif
+    for bb_format in bb_formats
+      if bb_format.id == product.id
+        assign bb_current_found = true
+      endif
+      assign bb_format_variant = bb_format.selected_or_first_available_variant
+      if bb_format_variant.available
+        assign bb_can_buy = true
+        if bb_selected_id == blank
+          assign bb_selected_id = bb_format_variant.id
+        endif
+      endif
+    endfor
   endif
 
   # Order the pills by size, smallest first; the pill matching the card (if available) is preselected.
@@ -55,7 +79,47 @@
       <input type="hidden" name="return_to" value="/checkout">
       <input type="hidden" name="quantity" value="1">
 
-      {%- if bb_other != blank -%}
+      {%- if bb_formats != blank -%}
+        <fieldset class="bb-cardbuy__sizes bb-cardbuy__sizes--multi">
+          <legend class="visually-hidden">{{ 'content.product_card_format' | t }}</legend>
+          {%- unless bb_current_found -%}
+            <label class="bb-cardbuy__size">
+              <input
+                type="radio"
+                name="id"
+                value="{{ bb_cur_variant.id }}"
+                aria-label="{{ product.title | escape }}"
+                {% if bb_cur_variant.id == bb_selected_id %}checked{% endif %}
+                {% unless bb_cur_variant.available %}disabled{% endunless %}
+              >
+              <span>{{ 'content.product_card_size_ml' | t: size: bb_cur_ml }}{% if bb_cur_refill %} ↻{% endif %}</span>
+            </label>
+          {%- endunless -%}
+          {%- assign bb_seen_formats = '|' -%}
+          {%- for bb_format in bb_formats -%}
+            {%- assign bb_format_variant = bb_format.selected_or_first_available_variant -%}
+            {%- assign bb_format_key = bb_format.id | prepend: '|' | append: '|' -%}
+            {%- if bb_format.id != blank and bb_format_variant.id != blank -%}
+              {%- unless bb_seen_formats contains bb_format_key -%}
+                {%- assign bb_seen_formats = bb_seen_formats | append: bb_format.id | append: '|' -%}
+                {%- assign bb_format_ml = bb_format.metafields.custom.size_ml.value | plus: 0 -%}
+                {%- assign bb_format_refill = bb_format.metafields.custom.is_refill.value -%}
+                <label class="bb-cardbuy__size">
+                  <input
+                    type="radio"
+                    name="id"
+                    value="{{ bb_format_variant.id }}"
+                    aria-label="{{ bb_format.title | escape }}"
+                    {% if bb_format_variant.id == bb_selected_id %}checked{% endif %}
+                    {% unless bb_format_variant.available %}disabled{% endunless %}
+                  >
+                  <span>{{ 'content.product_card_size_ml' | t: size: bb_format_ml }}{% if bb_format_refill %} ↻{% endif %}</span>
+                </label>
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </fieldset>
+      {%- elsif bb_other != blank -%}
         <fieldset class="bb-cardbuy__sizes">
           <legend class="visually-hidden">{{ 'content.product_card_format' | t }}</legend>
           {%- if bb_other_first -%}
@@ -135,7 +199,7 @@
     pointer-events: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 750px) {
     .bb-cardbuy--overlay {
       display: block;
       opacity: 0;
@@ -153,7 +217,7 @@
   }
 
   /* Below the price: touch devices, where there is no hover. */
-  @media (hover: none) {
+  @media (hover: none), (max-width: 749px) {
     .bb-cardbuy--inline {
       display: block;
       position: relative;
@@ -231,6 +295,22 @@
     font-size: 0.875rem;
     line-height: 1.2;
     white-space: nowrap;
+  }
+
+  .bb-cardbuy__sizes--multi {
+    gap: 4px;
+  }
+
+  .bb-cardbuy__sizes--multi .bb-cardbuy__size span {
+    min-width: 0;
+    padding-inline: 0.55rem;
+  }
+
+  @media (hover: none), (max-width: 749px) {
+    .bb-cardbuy--inline .bb-cardbuy__sizes--multi .bb-cardbuy__size span {
+      padding-inline: 0.35rem;
+      font-size: 0.75rem;
+    }
   }
 
   .bb-cardbuy__size input:checked + span {

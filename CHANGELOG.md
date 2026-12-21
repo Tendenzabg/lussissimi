@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.52 — 2026-12-21
+- `snippets/product-card-formats.liquid`: nelle card delle collezioni mostra tutti i formati del metafield `custom.other_formats` (15, 30, 70 ml dove collegati), con fallback al precedente `custom.other_format`.
+- Selezione del formato disponibile, disabilitazione delle opzioni non acquistabili e stile compatto; pannello inline su display piccoli e touch, overlay su desktop con hover.
+- Snapshot della bozza Shopify 214435463513: 494 file, di cui 493 invariati rispetto alla v1.51. Nessuna pubblicazione sul negozio.
+
 ## v1.51 — 2026-12-21
 - Snapshot completo della bozza Shopify «Lussissimi – Fix selettore formati 21.12.2026» (ID 214435463513), non pubblicata.
 - `templates/product.json`: selettore dei formati aggiornato per collegare più formati tramite `custom.other_formats`, con compatibilità per il riferimento singolo `custom.other_format`.
