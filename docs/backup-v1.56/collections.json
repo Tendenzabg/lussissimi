@@ -5,12 +5,18 @@
     "title": "Начална страница",
     "sortOrder": "MOST_RELEVANT",
     "targetType": "PRODUCTS",
-    "matchType": null,
-    "conditions": [],
-    "handpickedProducts": [
-      "amphera-parfyum-za-zheni",
-      "amphera-parfyum-za-zheni-15-ml-zarezhdane"
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "AMPHERA"
+        ]
+      }
     ],
+    "handpickedProducts": [],
     "productsCount": 2
   },
   {
@@ -30,9 +36,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "093-парфюм-за-жени-70-ml"
-    ],
+    "handpickedProducts": [],
     "productsCount": 190
   },
   {
@@ -52,16 +56,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "glory-for-him-parfyum-za-mazhe",
-      "glory-for-him-parfyum-za-mazhe-30-ml",
-      "unfold-parfyum-za-mazhe-15-ml-zarezhdane",
-      "cupid-parfyum-za-mazhe-15-ml-zarezhdane",
-      "331-парфюм-за-мъже-30-ml",
-      "348-парфюм-за-мъже-30-ml",
-      "360-парфюм-за-мъже-30-ml",
-      "glory-for-him-парфюм-за-мъже-15-ml-зареждане"
-    ],
+    "handpickedProducts": [],
     "productsCount": 136
   },
   {
@@ -81,14 +76,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "142-uniseks-parfyum",
-      "desert-whisper-uniseks-parfyum-15-ml-zarezhdane",
-      "expresso-uniseks-parfyum-15-ml-zarezhdane",
-      "142-uniseks-parfyum-15-ml-zarezhdane",
-      "044-унисекс-парфюм-70-ml",
-      "dark-eclipse-унисекс-парфюм-30-ml"
-    ],
+    "handpickedProducts": [],
     "productsCount": 88
   },
   {
@@ -108,12 +96,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "unfold-parfyum-za-mazhe-15-ml-zarezhdane",
-      "desert-whisper-uniseks-parfyum-15-ml-zarezhdane",
-      "expresso-uniseks-parfyum-15-ml-zarezhdane",
-      "cupid-parfyum-za-mazhe-15-ml-zarezhdane"
-    ],
+    "handpickedProducts": [],
     "productsCount": 157
   },
   {
@@ -153,11 +136,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "peptilux-collagen-pro-нощен-крем-за-лице-против-бръчки-50-ml",
-      "peptilux-lifting-effect-дневен-серум-за-лице-против-бръчки-30-ml",
-      "face-scrub-gel-гел-скраб-за-лице-10-ml"
-    ],
+    "handpickedProducts": [],
     "productsCount": 12
   },
   {
@@ -177,9 +156,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "argan-oil-nourishing-hair-mask-подхранваща-маска-за-коса-с-арганово-масло-150-ml"
-    ],
+    "handpickedProducts": [],
     "productsCount": 3
   },
   {
@@ -199,15 +176,7 @@
         ]
       }
     ],
-    "handpickedProducts": [
-      "044-унисекс-парфюм-70-ml",
-      "093-парфюм-за-жени-70-ml",
-      "331-парфюм-за-мъже-30-ml",
-      "348-парфюм-за-мъже-30-ml",
-      "360-парфюм-за-мъже-30-ml",
-      "dark-eclipse-унисекс-парфюм-30-ml",
-      "glory-for-him-парфюм-за-мъже-15-ml-зареждане"
-    ],
+    "handpickedProducts": [],
     "productsCount": 417
   },
   {
