@@ -1,5 +1,5 @@
 {%- doc -%}
-  Renders a linked format radio with a localized price and associated product data for collection cards.
+  Renders a linked format radio with a localized price and associated product data for collection and home page cards.
   @param {object} format_product - Linked product
   @param {object} format_variant - Selected or first available variant of that product
   @param {number} size_ml - Format size
@@ -21,7 +21,7 @@
     aria-label="{{ format_product.title | escape }}"
     {% if format_variant.id == selected_id %}checked{% endif %}
     {% unless format_variant.available %}disabled{% endunless %}
-    {% if template.name == 'collection' %}
+    {% if template.name == 'collection' or template.name == 'index' %}
       data-bb-format
       data-bb-title="{{ format_product.title | escape }}"
       data-bb-url="{{ format_product.url | escape }}"
@@ -36,7 +36,7 @@
     {% endif %}
   >
   <span>{{ 'content.product_card_size_ml' | t: size: size_ml }}{% if refill %} ↻{% endif %}</span>
-  {%- if template.name == 'collection' -%}
+  {%- if template.name == 'collection' or template.name == 'index' -%}
     <template class="bb-cardbuy__price-template">
       {% render 'price', product_resource: format_product, show_unit_price: true, show_sale_price_first: true %}
     </template>
