@@ -1,0 +1,35 @@
+{
+  "template": "product.original-perfume",
+  "locale": "en",
+  "note": "Apply translations using translatableResource and current keys/digests for the installed theme.",
+  "translations": [
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_trust__r1__t.text:2um6ps121rt92",
+      "value": "<p><strong>100% authentic perfumes</strong></p>"
+    },
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_trust__r3__t.text:2gl6h2v6whsk",
+      "value": "<p><strong>Delivery within 1–3 business days</strong><br>To an address, office or locker with Econt, Speedy and Pigeon</p>"
+    },
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_trust__r4__t.text:207quqvtm50z7",
+      "value": "<p><strong>Free delivery on orders over €50</strong><br/>Cash on delivery</p>"
+    },
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_accordion__a4.heading:ivva2keebhlx",
+      "value": "🌿 Olfactory pyramid"
+    },
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_accordion__a2.heading:d2a42j7at86b",
+      "value": "🚚 Delivery, Inspection and Payment"
+    },
+    {
+      "key": "section.product.original-perfume.json.main.product-details__bb_accordion__a2__t.text:cdot5mrj5dpe",
+      "value": "<p>We deliver throughout Bulgaria within 1–3 business days (for orders placed by 3 p.m. on a business day). Choose delivery to your address, an Econt or Speedy office or locker, or via Pigeon. All parcels include the option to inspect before paying. Pay on delivery (in cash or by card) after inspecting the parcel.</p>"
+    },
+    {
+      "key": "section.product.original-perfume.json.product_recommendations_qggXJq.text_cbcgyb.text:15152qwfm2ka",
+      "value": "<h3>You may also like</h3>"
+    }
+  ]
+}
