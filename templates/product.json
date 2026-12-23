@@ -182,6 +182,14 @@
                 "price_tVjtKg"
               ]
             },
+            "bb_promo_ship": {
+              "type": "custom-liquid",
+              "name": "Промо безплатна доставка",
+              "settings": {
+                "custom_liquid": "{% render 'promo-free-shipping', place: 'product' %}"
+              },
+              "blocks": {}
+            },
             "bb_format": {
               "type": "custom-liquid",
               "settings": {
@@ -570,6 +578,7 @@
                 },
                 "r4": {
                   "type": "group",
+                  "disabled": true,
                   "settings": {
                     "content_direction": "row",
                     "vertical_on_mobile": false,
@@ -842,14 +851,6 @@
               "type": "custom-liquid",
               "settings": {
                 "custom_liquid": "{%- assign bb_ts = product.metafields.custom.tech_sheet.value -%}{%- if bb_ts != blank -%}<p><a href=\"{{ bb_ts.url }}\" target=\"_blank\" rel=\"noopener\" class=\"button button-secondary\">{%- if request.locale.iso_code == 'en' -%}Download the technical sheet (PDF){%- else -%}Изтегли техническата карта (PDF){%- endif -%}</a></p>{%- endif -%}"
-              },
-              "blocks": {}
-            },
-            "bb_promo_ship": {
-              "type": "custom-liquid",
-              "name": "Промо безплатна доставка",
-              "settings": {
-                "custom_liquid": "{% render 'promo-free-shipping', place: 'product' %}"
               },
               "blocks": {}
             }
