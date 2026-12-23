@@ -4,6 +4,7 @@
 - Snapshot del tema online `lussissimi/claude/theme-v1.55` (MAIN, 214444605785).
 - `snippets/product-card-format-option.liquid`: nei bestseller della home il passaggio sui formati (15/30/70 ml) aggiorna foto, titolo, prezzo e collegamento, come nelle collezioni (attributi `data-bb-*` ora attivi anche con `template.name == 'index'`). Già pubblicato il 23/12 su richiesta dell'utente.
 - Verifica: 494 file del tema identici (md5) a Shopify, 1 modificato rispetto alla v1.55 originale. Controllate sul sito home BG/EN, scheda prodotto BG, collezioni e carrello: nessun errore Liquid, footer, bandiere lingua e tag presenti. Theme Check non disponibile.
+- `docs/backup-v1.56/`: copia di riferimento dei 7 menu e delle regole delle 38 collezioni Shopify (non fanno parte del tema).
 
 ## v1.55 — 2026-12-21
 - Collezioni mobile (fino a 749 px): allineamento al fondo di ogni riga dei selettori dei formati e dei pulsanti «Купи сега», anche con titoli e prezzi di altezza diversa.

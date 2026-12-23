@@ -1,0 +1,614 @@
+[
+  {
+    "id": "gid://shopify/Menu/357921980761",
+    "handle": "main-menu",
+    "title": "Main menu",
+    "isDefault": true,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/946067636569",
+        "title": "Парфюми",
+        "titleEn": "Perfumes",
+        "type": "COLLECTION",
+        "url": "/collections/aromati",
+        "resourceId": "gid://shopify/Collection/723273711961",
+        "items": [
+          {
+            "id": "gid://shopify/MenuItem/946067669337",
+            "title": "Виж всички парфюми",
+            "titleEn": "View all perfumes",
+            "type": "COLLECTION",
+            "url": "/collections/aromati",
+            "resourceId": "gid://shopify/Collection/723273711961",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067702105",
+            "title": "Бестселъри",
+            "titleEn": "Bestsellers",
+            "type": "COLLECTION",
+            "url": "/collections/bestselari",
+            "resourceId": "gid://shopify/Collection/717486031193",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067734873",
+            "title": "Дамски парфюми",
+            "titleEn": "Women's perfumes",
+            "type": "COLLECTION",
+            "url": "/collections/damski-parfyumi",
+            "resourceId": "gid://shopify/Collection/717485932889",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067767641",
+            "title": "Мъжки парфюми",
+            "titleEn": "Men's perfumes",
+            "type": "COLLECTION",
+            "url": "/collections/mazhki-parfyumi",
+            "resourceId": "gid://shopify/Collection/717485965657",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067800409",
+            "title": "Унисекс и Лукс",
+            "titleEn": "Unisex & Luxury",
+            "type": "COLLECTION",
+            "url": "/collections/uniseks-i-luks",
+            "resourceId": "gid://shopify/Collection/717485998425",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067833177",
+            "title": "Калъфи за парфюми",
+            "titleEn": "Perfume cases",
+            "type": "COLLECTION",
+            "url": "/collections/kalafi-za-dzhobni-parfyumi",
+            "resourceId": "gid://shopify/Collection/717691060569",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/MenuItem/946067865945",
+        "title": "Красота",
+        "titleEn": "Beauty",
+        "type": "COLLECTION",
+        "url": "/collections/krasota",
+        "resourceId": "gid://shopify/Collection/723277185369",
+        "items": [
+          {
+            "id": "gid://shopify/MenuItem/946067898713",
+            "title": "Виж всичко за красота",
+            "titleEn": "View all beauty",
+            "type": "COLLECTION",
+            "url": "/collections/krasota",
+            "resourceId": "gid://shopify/Collection/723277185369",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067931481",
+            "title": "Грим",
+            "titleEn": "Makeup",
+            "type": "COLLECTION",
+            "url": "/collections/grim",
+            "resourceId": "gid://shopify/Collection/726098968921",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067964249",
+            "title": "Грижа за лицето",
+            "titleEn": "Face care",
+            "type": "COLLECTION",
+            "url": "/collections/grija-za-liceto",
+            "resourceId": "gid://shopify/Collection/723243598169",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946068291929",
+            "title": "Грижа за тялото",
+            "titleEn": "Body care",
+            "type": "COLLECTION",
+            "url": "/collections/grija-za-tyaloto",
+            "resourceId": "gid://shopify/Collection/745369502041",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946068029785",
+            "title": "Грижа за косата",
+            "titleEn": "Hair care",
+            "type": "COLLECTION",
+            "url": "/collections/grija-za-kosata",
+            "resourceId": "gid://shopify/Collection/723243630937",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/MenuItem/946067997017",
+        "title": "Anti age",
+        "titleEn": null,
+        "type": "COLLECTION",
+        "url": "/collections/anti-age",
+        "resourceId": "gid://shopify/Collection/744401699161",
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/946068324697",
+        "title": "Аромати за дома",
+        "titleEn": "Home fragrances",
+        "type": "COLLECTION",
+        "url": "/collections/aromati-za-doma",
+        "resourceId": "gid://shopify/Collection/745369534809",
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/946068062553",
+        "title": "За децата",
+        "titleEn": "For kids",
+        "type": "COLLECTION",
+        "url": "/collections/detski-parfyumi",
+        "resourceId": "gid://shopify/Collection/744217248089",
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/904715403609",
+        "title": "Контакти",
+        "titleEn": "Contact",
+        "type": "PAGE",
+        "url": "/pages/contact",
+        "resourceId": "gid://shopify/Page/724300726617",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/357922013529",
+    "handle": "footer",
+    "title": "Footer menu",
+    "isDefault": true,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/904715436377",
+        "title": "Търсене",
+        "titleEn": "Search",
+        "type": "SEARCH",
+        "url": "/search",
+        "resourceId": null,
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/357922046297",
+    "handle": "customer-account-main-menu",
+    "title": "Customer account main menu",
+    "isDefault": true,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/904715469145",
+        "title": "Поръчки",
+        "titleEn": "Orders",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/109026345305/account/orders",
+        "resourceId": "gid://shopify/CustomerAccountPage/244956660057",
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/904715501913",
+        "title": "Профил",
+        "titleEn": "Profile",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/109026345305/account/profile",
+        "resourceId": "gid://shopify/CustomerAccountPage/244956692825",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/361006465369",
+    "handle": "footer-shop",
+    "title": "Footer – Магазин",
+    "isDefault": false,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/915263947097",
+        "title": "Бестселъри",
+        "titleEn": "Bestsellers",
+        "type": "HTTP",
+        "url": "/collections/bestselari",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915263979865",
+        "title": "Дамски парфюми",
+        "titleEn": "Women's perfumes",
+        "type": "HTTP",
+        "url": "/collections/damski-parfyumi",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264012633",
+        "title": "Мъжки парфюми",
+        "titleEn": "Men's perfumes",
+        "type": "HTTP",
+        "url": "/collections/mazhki-parfyumi",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264045401",
+        "title": "Унисекс и Лукс",
+        "titleEn": "Unisex & Luxury",
+        "type": "HTTP",
+        "url": "/collections/uniseks-i-luks",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264078169",
+        "title": "Калъфи за джобни парфюми",
+        "titleEn": "Pocket perfume cases",
+        "type": "HTTP",
+        "url": "/collections/kalafi-za-dzhobni-parfyumi",
+        "resourceId": null,
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/361006498137",
+    "handle": "footer-help",
+    "title": "Footer – Помощ",
+    "isDefault": false,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/915264110937",
+        "title": "Доставка",
+        "titleEn": "Delivery",
+        "type": "HTTP",
+        "url": "/policies/shipping-policy",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264143705",
+        "title": "Връщане и възстановяване",
+        "titleEn": "Returns and refunds",
+        "type": "HTTP",
+        "url": "/policies/refund-policy",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264176473",
+        "title": "Условия за ползване",
+        "titleEn": "Terms of Service",
+        "type": "HTTP",
+        "url": "/policies/terms-of-service",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264209241",
+        "title": "Политика за поверителност",
+        "titleEn": "Privacy Policy",
+        "type": "HTTP",
+        "url": "/policies/privacy-policy",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264242009",
+        "title": "Правна информация",
+        "titleEn": "Legal information",
+        "type": "HTTP",
+        "url": "/policies/legal-notice",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/915264274777",
+        "title": "Контакти",
+        "titleEn": "Contact",
+        "type": "HTTP",
+        "url": "/pages/contact",
+        "resourceId": null,
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/919506714969",
+        "title": "Връщане и замяна ЕС",
+        "titleEn": "EU returns and exchanges",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/109026345305/account/orders",
+        "resourceId": "gid://shopify/CustomerAccountPage/244956660057",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/362188144985",
+    "handle": "vrashtane-i-zamyana",
+    "title": "Връщане и замяна",
+    "isDefault": false,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/919505764697",
+        "title": "Връщане и замяна ЕС",
+        "titleEn": null,
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/109026345305/account/orders",
+        "resourceId": "gid://shopify/CustomerAccountPage/244956660057",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/369502454105",
+    "handle": "main-menu-novo",
+    "title": "Главно меню – ново (чернова)",
+    "isDefault": false,
+    "items": [
+      {
+        "id": "gid://shopify/MenuItem/946066522457",
+        "title": "Парфюми",
+        "titleEn": null,
+        "type": "COLLECTION",
+        "url": "/collections/aromati",
+        "resourceId": "gid://shopify/Collection/723273711961",
+        "items": [
+          {
+            "id": "gid://shopify/MenuItem/946066555225",
+            "title": "Виж всички парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/aromati",
+            "resourceId": "gid://shopify/Collection/723273711961",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066587993",
+            "title": "Бестселъри",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/bestselari",
+            "resourceId": "gid://shopify/Collection/717486031193",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066620761",
+            "title": "Дамски парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/damski-parfyumi",
+            "resourceId": "gid://shopify/Collection/717485932889",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066653529",
+            "title": "Мъжки парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/mazhki-parfyumi",
+            "resourceId": "gid://shopify/Collection/717485965657",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066686297",
+            "title": "Унисекс и Лукс",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/uniseks-i-luks",
+            "resourceId": "gid://shopify/Collection/717485998425",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066719065",
+            "title": "Калъфи за парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/kalafi-za-dzhobni-parfyumi",
+            "resourceId": "gid://shopify/Collection/717691060569",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/MenuItem/946066751833",
+        "title": "Оригинални парфюми",
+        "titleEn": null,
+        "type": "COLLECTION",
+        "url": "/collections/originalni-parfyumi",
+        "resourceId": "gid://shopify/Collection/745366552921",
+        "items": [
+          {
+            "id": "gid://shopify/MenuItem/946066784601",
+            "title": "Виж всички оригинални",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/originalni-parfyumi",
+            "resourceId": "gid://shopify/Collection/745366552921",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066817369",
+            "title": "Арабски парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/arabski-parfyumi",
+            "resourceId": "gid://shopify/Collection/745366618457",
+            "items": [
+              {
+                "id": "gid://shopify/MenuItem/946066850137",
+                "title": "Lattafa",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/lattafa",
+                "resourceId": "gid://shopify/Collection/745366913369",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946066882905",
+                "title": "Armaf",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/armaf",
+                "resourceId": "gid://shopify/Collection/745366683993",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946066915673",
+                "title": "Afnan",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/afnan",
+                "resourceId": "gid://shopify/Collection/745368289625",
+                "items": []
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/MenuItem/946066948441",
+            "title": "Дизайнерски парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/dizaynerski-parfyumi",
+            "resourceId": "gid://shopify/Collection/745366651225",
+            "items": [
+              {
+                "id": "gid://shopify/MenuItem/946066981209",
+                "title": "Carolina Herrera",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/carolina-herrera",
+                "resourceId": "gid://shopify/Collection/745366716761",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946067013977",
+                "title": "Gucci",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/gucci",
+                "resourceId": "gid://shopify/Collection/745368486233",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946067046745",
+                "title": "Jean Paul Gaultier",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/jean-paul-gaultier",
+                "resourceId": "gid://shopify/Collection/745366815065",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946067079513",
+                "title": "Rabanne",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/rabanne",
+                "resourceId": "gid://shopify/Collection/745366978905",
+                "items": []
+              },
+              {
+                "id": "gid://shopify/MenuItem/946067112281",
+                "title": "Tom Ford",
+                "titleEn": null,
+                "type": "COLLECTION",
+                "url": "/collections/tom-ford",
+                "resourceId": "gid://shopify/Collection/745368387929",
+                "items": []
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067145049",
+            "title": "Нишови парфюми",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/nishovi-parfyumi",
+            "resourceId": "gid://shopify/Collection/745368420697",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/MenuItem/946067177817",
+        "title": "Красота",
+        "titleEn": null,
+        "type": "COLLECTION",
+        "url": "/collections/krasota",
+        "resourceId": "gid://shopify/Collection/723277185369",
+        "items": [
+          {
+            "id": "gid://shopify/MenuItem/946067210585",
+            "title": "Виж всичко за красота",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/krasota",
+            "resourceId": "gid://shopify/Collection/723277185369",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067243353",
+            "title": "Грим",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/grim",
+            "resourceId": "gid://shopify/Collection/726098968921",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067276121",
+            "title": "Грижа за лицето",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/grija-za-liceto",
+            "resourceId": "gid://shopify/Collection/723243598169",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067308889",
+            "title": "Anti age",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/anti-age",
+            "resourceId": "gid://shopify/Collection/744401699161",
+            "items": []
+          },
+          {
+            "id": "gid://shopify/MenuItem/946067341657",
+            "title": "Грижа за косата",
+            "titleEn": null,
+            "type": "COLLECTION",
+            "url": "/collections/grija-za-kosata",
+            "resourceId": "gid://shopify/Collection/723243630937",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "gid://shopify/MenuItem/946067374425",
+        "title": "За децата",
+        "titleEn": null,
+        "type": "COLLECTION",
+        "url": "/collections/detski-parfyumi",
+        "resourceId": "gid://shopify/Collection/744217248089",
+        "items": []
+      },
+      {
+        "id": "gid://shopify/MenuItem/946067407193",
+        "title": "Контакти",
+        "titleEn": null,
+        "type": "PAGE",
+        "url": "/pages/contact",
+        "resourceId": "gid://shopify/Page/724300726617",
+        "items": []
+      }
+    ]
+  }
+]

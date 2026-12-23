@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "gid://shopify/Collection/717464043865",
+    "handle": "frontpage",
+    "title": "Начална страница",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": null,
+    "conditions": [],
+    "handpickedProducts": [
+      "amphera-parfyum-za-zheni",
+      "amphera-parfyum-za-zheni-15-ml-zarezhdane"
+    ],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/717485932889",
+    "handle": "damski-parfyumi",
+    "title": "Дамски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "жени"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "093-парфюм-за-жени-70-ml"
+    ],
+    "productsCount": 190
+  },
+  {
+    "id": "gid://shopify/Collection/717485965657",
+    "handle": "mazhki-parfyumi",
+    "title": "Мъжки парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "мъже"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "glory-for-him-parfyum-za-mazhe",
+      "glory-for-him-parfyum-za-mazhe-30-ml",
+      "unfold-parfyum-za-mazhe-15-ml-zarezhdane",
+      "cupid-parfyum-za-mazhe-15-ml-zarezhdane",
+      "331-парфюм-за-мъже-30-ml",
+      "348-парфюм-за-мъже-30-ml",
+      "360-парфюм-за-мъже-30-ml",
+      "glory-for-him-парфюм-за-мъже-15-ml-зареждане"
+    ],
+    "productsCount": 136
+  },
+  {
+    "id": "gid://shopify/Collection/717485998425",
+    "handle": "uniseks-i-luks",
+    "title": "Унисекс и Лукс",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "унисекс"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "142-uniseks-parfyum",
+      "desert-whisper-uniseks-parfyum-15-ml-zarezhdane",
+      "expresso-uniseks-parfyum-15-ml-zarezhdane",
+      "142-uniseks-parfyum-15-ml-zarezhdane",
+      "044-унисекс-парфюм-70-ml",
+      "dark-eclipse-унисекс-парфюм-30-ml"
+    ],
+    "productsCount": 88
+  },
+  {
+    "id": "gid://shopify/Collection/717486031193",
+    "handle": "bestselari",
+    "title": "Бестселъри",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "бестселър"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "unfold-parfyum-za-mazhe-15-ml-zarezhdane",
+      "desert-whisper-uniseks-parfyum-15-ml-zarezhdane",
+      "expresso-uniseks-parfyum-15-ml-zarezhdane",
+      "cupid-parfyum-za-mazhe-15-ml-zarezhdane"
+    ],
+    "productsCount": 157
+  },
+  {
+    "id": "gid://shopify/Collection/717691060569",
+    "handle": "kalafi-za-dzhobni-parfyumi",
+    "title": "Калъфи за джобни парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ALL",
+        "relation": "EQUALS",
+        "values": [
+          "Калъф за парфюм"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 12
+  },
+  {
+    "id": "gid://shopify/Collection/723243598169",
+    "handle": "grija-za-liceto",
+    "title": "Грижа за лицето",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грижа за лицето"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "peptilux-collagen-pro-нощен-крем-за-лице-против-бръчки-50-ml",
+      "peptilux-lifting-effect-дневен-серум-за-лице-против-бръчки-30-ml",
+      "face-scrub-gel-гел-скраб-за-лице-10-ml"
+    ],
+    "productsCount": 12
+  },
+  {
+    "id": "gid://shopify/Collection/723243630937",
+    "handle": "grija-za-kosata",
+    "title": "Грижа за косата",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грижа за косата"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "argan-oil-nourishing-hair-mask-подхранваща-маска-за-коса-с-арганово-масло-150-ml"
+    ],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/723273711961",
+    "handle": "aromati",
+    "title": "Аромати",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ALL",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "044-унисекс-парфюм-70-ml",
+      "093-парфюм-за-жени-70-ml",
+      "331-парфюм-за-мъже-30-ml",
+      "348-парфюм-за-мъже-30-ml",
+      "360-парфюм-за-мъже-30-ml",
+      "dark-eclipse-унисекс-парфюм-30-ml",
+      "glory-for-him-парфюм-за-мъже-15-ml-зареждане"
+    ],
+    "productsCount": 417
+  },
+  {
+    "id": "gid://shopify/Collection/723277185369",
+    "handle": "krasota",
+    "title": "Красота",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грижа за косата",
+          "грижа за лицето"
+        ]
+      }
+    ],
+    "handpickedProducts": [
+      "peptilux-collagen-pro-нощен-крем-за-лице-против-бръчки-50-ml",
+      "peptilux-lifting-effect-дневен-серум-за-лице-против-бръчки-30-ml",
+      "neutral-lip-balm-хидратиращ-балсам-за-устни-4-5-ml",
+      "liquid-concealer-течен-коректор-8-g",
+      "high-coverage-concealer-коректор-с-висока-покривност-3-g",
+      "warm-shade-pressed-powder-компактна-пудра-без-талк-9-g",
+      "warm-shade-pressed-blush-компактен-руж-без-талк-9-g",
+      "warm-shade-pressed-bronzing-powder-бронзираща-пудра-без-талк-9-g",
+      "warm-shade-pressed-highlighter-компактен-хайлайтър-без-талк-9-g",
+      "hydra-foundation-хидратиращ-фон-дьо-тен-30-ml",
+      "instant-matte-foundation-матиращ-фон-дьо-тен-30-ml",
+      "perfect-hydra-foundation-хидратиращ-фон-дьо-тен-30-ml",
+      "smoothing-face-primer-изглаждащ-праймър-за-лице-15-ml",
+      "supreme-lip-treatment-балсам-за-устни-4-g",
+      "solar-defence-compact-foundation-spf-30-компактен-фон-дьо-тен-8-g",
+      "extra-lipstay-автоматичен-молив-за-устни-0-3-g",
+      "sculpt-lift-контуриращ-стик-7-g",
+      "blush-kiss-многофункционален-стик-за-лице-и-устни-7-g",
+      "light-go-хайлайтър-стик-4-g",
+      "argan-oil-nourishing-hair-mask-подхранваща-маска-за-коса-с-арганово-масло-150-ml",
+      "aloe-vera-98-first-aid-spray-спрей-за-първа-помощ-с-алое-вера-150-ml",
+      "whitening-toothpaste-with-aloe-vera-избелваща-паста-за-зъби-с-алое-вера-115-g",
+      "98-organic-aloe-vera-gel-гел-от-алое-вера-98-био-10-ml",
+      "face-scrub-gel-гел-скраб-за-лице-10-ml",
+      "power-black-toothpaste-with-activated-charcoal-паста-за-зъби-с-активен-въглен-10-ml",
+      "ichthammol-ointment-9-8-мехлем-с-ихтиол-30-ml",
+      "anti-itch-soothing-gel-успокояващ-гел-против-сърбеж-75-ml",
+      "balsamic-ointment-балсамов-мехлем-50-ml",
+      "buzzoff-лосион-срещу-насекоми-и-комари-150-ml",
+      "organic-aloe-vera-intimate-cleanser-интимен-почистващ-гел-с-био-алое-вера-260-ml"
+    ],
+    "productsCount": 41
+  },
+  {
+    "id": "gid://shopify/Collection/726098968921",
+    "handle": "grim",
+    "title": "Грим",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грим"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 19
+  },
+  {
+    "id": "gid://shopify/Collection/744217248089",
+    "handle": "detski-parfyumi",
+    "title": "Детска козметика и парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "деца"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/744217641305",
+    "handle": "beauty-zone",
+    "title": "Beauty zone",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ANY",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грим"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "почистване на лице"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 22
+  },
+  {
+    "id": "gid://shopify/Collection/744401699161",
+    "handle": "anti-age",
+    "title": "Anti age",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ANY",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "anti-age"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 8
+  },
+  {
+    "id": "gid://shopify/Collection/745366552921",
+    "handle": "originalni-parfyumi",
+    "title": "Оригинални парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "Оригинални парфюми",
+          "арабски парфюми",
+          "дизайнерски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 49
+  },
+  {
+    "id": "gid://shopify/Collection/745366618457",
+    "handle": "arabski-parfyumi",
+    "title": "Арабски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "арабски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 19
+  },
+  {
+    "id": "gid://shopify/Collection/745366651225",
+    "handle": "dizaynerski-parfyumi",
+    "title": "Дизайнерски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "дизайнерски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 25
+  },
+  {
+    "id": "gid://shopify/Collection/745368420697",
+    "handle": "nishovi-parfyumi",
+    "title": "Нишови парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "нишови парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 5
+  },
+  {
+    "id": "gid://shopify/Collection/745366683993",
+    "handle": "armaf",
+    "title": "Armaf",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Armaf"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 5
+  },
+  {
+    "id": "gid://shopify/Collection/745366716761",
+    "handle": "carolina-herrera",
+    "title": "Carolina Herrera",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Carolina Herrera"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745366749529",
+    "handle": "dior",
+    "title": "Dior",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Dior"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366782297",
+    "handle": "emporio-armani",
+    "title": "Emporio Armani",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Emporio Armani"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366815065",
+    "handle": "jean-paul-gaultier",
+    "title": "Jean Paul Gaultier",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Jean Paul Gaultier"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745366847833",
+    "handle": "jimmy-choo",
+    "title": "Jimmy Choo",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Jimmy Choo"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745366880601",
+    "handle": "lancome",
+    "title": "Lancôme",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lancôme"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366913369",
+    "handle": "lattafa",
+    "title": "Lattafa",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lattafa"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 6
+  },
+  {
+    "id": "gid://shopify/Collection/745366946137",
+    "handle": "montblanc",
+    "title": "Montblanc",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Montblanc"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366978905",
+    "handle": "rabanne",
+    "title": "Rabanne",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Rabanne"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 4
+  },
+  {
+    "id": "gid://shopify/Collection/745367011673",
+    "handle": "versace",
+    "title": "Versace",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Versace"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745367044441",
+    "handle": "yves-saint-laurent",
+    "title": "Yves Saint Laurent",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Yves Saint Laurent"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745368289625",
+    "handle": "afnan",
+    "title": "Afnan",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Afnan"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745368322393",
+    "handle": "xerjoff",
+    "title": "Xerjoff",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Xerjoff"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745368355161",
+    "handle": "montale",
+    "title": "Montale",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Montale"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745368387929",
+    "handle": "tom-ford",
+    "title": "Tom Ford",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Tom Ford"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745368453465",
+    "handle": "nasomatto",
+    "title": "Nasomatto",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Nasomatto"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745368486233",
+    "handle": "gucci",
+    "title": "Gucci",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Gucci"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745369502041",
+    "handle": "grija-za-tyaloto",
+    "title": "Грижа за тялото",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Грижа за тялото"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 13
+  },
+  {
+    "id": "gid://shopify/Collection/745369534809",
+    "handle": "aromati-za-doma",
+    "title": "Аромати за дома",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Ароматизатор за дома"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 20
+  }
+]
