@@ -3,7 +3,7 @@
 ## v1.57 — 2026-12-23
 - Bozza Shopify 214606184793, duplicata dal tema MAIN 214444605785 (base snapshot v1.56).
 - Nuovo template `product.original-perfume.json`: rimosse le dichiarazioni specifiche Chogan/Olfazeta, l'intro generico e il disclaimer di ispirazione; badge «100% оригинални парфюми» / «100% authentic perfumes», conservati acquisto, descrizione prodotto, note olfattive e spedizione.
-- Annunci header e testo footer alternativi solo sul template original-perfume, con campi modificabili BG/EN. Template prodotto standard e cosmetics invariati.
+- Annunci header e testo footer alternativi solo sul template original-perfume, con campi modificabili BG/EN. Template cosmetics invariato. Il template standard conserva la modifica intervenuta sul live durante il lavoro: blocco «spedizione gratuita sopra €50» disabilitato, riportata anche nel nuovo template.
 - Sette traduzioni EN registrate e verificate nel template Shopify; sono dati Shopify (non file tema), backup in `docs/backup-v1.57/original-perfume-en.json`.
 - Verificata bozza desktop BG/EN su Armani Stronger With You, home, collezione originali e carrello. Footer presente, GTM/Clarity nel codice, nessun errore Liquid o translation missing osservato. Mobile screenshot e Theme Check non disponibili; nessun ordine di prova. 49 prodotti da assegnare dopo pubblicazione del tema; nessuna modifica al catalogo o pubblicazione effettuata.
 
