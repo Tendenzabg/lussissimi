@@ -1,0 +1,354 @@
+{%- comment -%}
+  Lussissimi: A-Z brand index (December 2026).
+  Reads every vendor of the store, so a new brand appears by itself.
+  Each brand links to the collection whose handle matches its name
+  (Lancôme -> /collections/lancome). Without one, it links to Shopify's vendor page.
+{%- endcomment -%}
+
+{%- liquid
+  assign is_en = false
+  if request.locale.iso_code == 'en'
+    assign is_en = true
+  endif
+
+  assign alphabet = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ','
+  assign excluded = section.settings.excluded | downcase | split: ','
+
+  comment
+    One "handle::name" row per brand, sorted by handle so accents do not matter
+  endcomment
+  assign rows = ''
+  for vendor in shop.vendors
+    assign vendor_key = vendor | downcase | strip
+    assign skip = false
+    for item in excluded
+      assign item_key = item | strip
+      if item_key == vendor_key
+        assign skip = true
+      endif
+    endfor
+    assign vendor_handle = vendor | handleize
+    assign brand_collection = collections[vendor_handle]
+    if brand_collection.id != blank and brand_collection.products_count == 0
+      assign skip = true
+    endif
+    unless skip
+      assign rows = rows | append: vendor_handle | append: '::' | append: vendor | append: '||'
+    endunless
+  endfor
+  assign rows = rows | split: '||' | sort
+
+  assign used_letters = ''
+  for row in rows
+    assign first = row | slice: 0, 1 | upcase
+    unless alphabet contains first
+      assign first = '#'
+    endunless
+    unless used_letters contains first
+      assign used_letters = used_letters | append: first
+    endunless
+  endfor
+
+  assign letters = alphabet
+  if used_letters contains '#'
+    assign letters = '#,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ','
+  endif
+
+  if is_en
+    assign nav_label = 'Brands by letter'
+    assign intro = section.settings.intro_en
+  else
+    assign nav_label = 'Марки по букви'
+    assign intro = section.settings.intro
+  endif
+-%}
+
+<div class="lsx-brands">
+  <div class="lsx-brands__inner">
+    <h1 class="lsx-brands__title">{{ page.title | escape }}</h1>
+    {%- if intro != blank -%}
+      <p class="lsx-brands__intro">{{ intro | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <nav class="lsx-brands__nav" aria-label="{{ nav_label }}">
+    <ul class="lsx-brands__letters" role="list">
+      {%- for letter in letters -%}
+        <li>
+          {%- if used_letters contains letter -%}
+            {%- liquid
+              assign anchor = letter
+              if letter == '#'
+                assign anchor = '0-9'
+              endif
+            -%}
+            <a class="lsx-brands__letter" href="#marki-{{ anchor }}">{{ letter }}</a>
+          {%- else -%}
+            <span class="lsx-brands__letter lsx-brands__letter--off" aria-hidden="true">{{ letter }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <div class="lsx-brands__inner">
+    {%- for letter in letters -%}
+      {%- if used_letters contains letter -%}
+        {%- liquid
+          assign anchor = letter
+          if letter == '#'
+            assign anchor = '0-9'
+          endif
+        -%}
+        <section class="lsx-brands__group" id="marki-{{ anchor }}" tabindex="-1" aria-labelledby="marki-title-{{ anchor }}">
+          <h2 class="lsx-brands__heading" id="marki-title-{{ anchor }}">{{ letter }}</h2>
+          <ul class="lsx-brands__list" role="list">
+            {%- for row in rows -%}
+              {%- liquid
+                assign first = row | slice: 0, 1 | upcase
+                unless alphabet contains first
+                  assign first = '#'
+                endunless
+                if first != letter
+                  continue
+                endif
+                assign parts = row | split: '::'
+                assign brand_name = parts[1]
+                assign brand_handle = parts[0]
+                assign brand_collection = collections[brand_handle]
+                assign brand_url = brand_collection.url
+                if brand_collection.id == blank
+                  assign brand_url = brand_name | url_for_vendor
+                endif
+              -%}
+              <li>
+                <a class="lsx-brands__link" href="{{ brand_url }}">
+                  <span class="lsx-brands__name">{{ brand_name | escape }}</span>
+                  {%- if section.settings.show_count and brand_collection.id != blank -%}
+                    {%- assign count = brand_collection.products_count -%}
+                    <span class="lsx-brands__count">
+                      {{- count }}
+                      {% if is_en -%}
+                        {% if count == 1 %}product{% else %}products{% endif %}
+                      {%- else -%}
+                        {% if count == 1 %}продукт{% else %}продукта{% endif %}
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% style %}
+  .lsx-brands {
+    padding-block: clamp(32px, 5vw, 64px) clamp(64px, 9vw, 120px);
+    background: #fff;
+    color: #000;
+  }
+
+  .lsx-brands__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  .lsx-brands__title {
+    margin: 0;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .lsx-brands__intro {
+    max-width: 60ch;
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgb(0 0 0 / 0.75);
+  }
+
+  /* The letters stay under the sticky header while the list scrolls. */
+  .lsx-brands__nav {
+    position: sticky;
+    top: calc(var(--header-height, 60px) - 2px);
+    z-index: 2;
+    margin-top: 28px;
+    background: #fff;
+    border-block: 1px solid rgb(0 0 0 / 0.15);
+  }
+
+  .lsx-brands__letters {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 6px clamp(20px, 4vw, 56px);
+    list-style: none;
+  }
+
+  .lsx-brands__letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 44px;
+    font-size: 17px;
+    line-height: 1;
+    color: #000;
+    text-decoration: none;
+  }
+
+  a.lsx-brands__letter:hover {
+    color: #861734;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .lsx-brands__letter--off {
+    color: rgb(0 0 0 / 0.28);
+  }
+
+  .lsx-brands__letter:focus-visible,
+  .lsx-brands__link:focus-visible {
+    outline: 2px solid #861734;
+    outline-offset: 2px;
+  }
+
+  .lsx-brands__group {
+    display: grid;
+    gap: 12px;
+    padding-block: 32px;
+    border-bottom: 1px solid rgb(0 0 0 / 0.15);
+    scroll-margin-top: calc(var(--header-height, 60px) + 56px);
+  }
+
+  .lsx-brands__group:focus {
+    outline: none;
+  }
+
+  .lsx-brands__heading {
+    margin: 0;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+    color: #861734;
+  }
+
+  .lsx-brands__list {
+    display: grid;
+    gap: 0 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lsx-brands__link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 11px;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .lsx-brands__name {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .lsx-brands__link:hover .lsx-brands__name {
+    color: #861734;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lsx-brands__count {
+    flex: none;
+    font-size: 14px;
+    color: rgb(0 0 0 / 0.62);
+  }
+
+  @media (min-width: 750px) {
+    .lsx-brands__group {
+      grid-template-columns: 96px 1fr;
+      padding-block: 36px;
+    }
+
+    .lsx-brands__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .lsx-brands__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 56px;
+    }
+  }
+
+  /* Phones: nine letters per row, three short rows, all visible at once. */
+  @media (max-width: 749px) {
+    .lsx-brands__letters {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      padding: 4px 12px;
+    }
+
+    .lsx-brands__letter {
+      min-width: 0;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .lsx-brands__group {
+      scroll-margin-top: calc(var(--header-height, 60px) + 118px);
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Lussissimi: марки",
+  "settings": [
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Въведение (BG)"
+    },
+    {
+      "type": "text",
+      "id": "intro_en",
+      "label": "Въведение (EN)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Показвай броя продукти",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "excluded",
+      "label": "Скрити марки",
+      "info": "Имена, разделени със запетая."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lussissimi: марки"
+    }
+  ]
+}
+{% endschema %}
