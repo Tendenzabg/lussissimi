@@ -94,7 +94,9 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "original_perfume_text": "<p>100% оригинални парфюми от световни марки.</p>",
+                "original_perfume_text_en": "<p>100% authentic perfumes from international brands.</p>"
               },
               "blocks": {}
             },
