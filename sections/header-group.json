@@ -24,7 +24,9 @@
             "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": ""
+            "text_color": "",
+            "original_perfume_text": "100% оригинални парфюми",
+            "original_perfume_text_en": "100% authentic perfumes"
           },
           "blocks": {}
         },
@@ -54,7 +56,8 @@
             "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": ""
+            "text_color": "",
+            "hide_on_original_perfume": true
           },
           "blocks": {}
         },
