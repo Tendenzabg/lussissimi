@@ -219,48 +219,21 @@
     "matchType": "ALL",
     "conditions": [
       {
-        "field": "productTag",
+        "field": "productType",
         "matchType": "ANY",
-        "relation": "TAGGED_WITH",
+        "relation": "EQUALS",
         "values": [
-          "грижа за косата",
-          "грижа за лицето"
+          "Грим",
+          "Грижа за лицето",
+          "Грижа за косата",
+          "Грижа за тялото",
+          "Грижа за устните",
+          "Грижа за устната кухина"
         ]
       }
     ],
-    "handpickedProducts": [
-      "peptilux-collagen-pro-нощен-крем-за-лице-против-бръчки-50-ml",
-      "peptilux-lifting-effect-дневен-серум-за-лице-против-бръчки-30-ml",
-      "neutral-lip-balm-хидратиращ-балсам-за-устни-4-5-ml",
-      "liquid-concealer-течен-коректор-8-g",
-      "high-coverage-concealer-коректор-с-висока-покривност-3-g",
-      "warm-shade-pressed-powder-компактна-пудра-без-талк-9-g",
-      "warm-shade-pressed-blush-компактен-руж-без-талк-9-g",
-      "warm-shade-pressed-bronzing-powder-бронзираща-пудра-без-талк-9-g",
-      "warm-shade-pressed-highlighter-компактен-хайлайтър-без-талк-9-g",
-      "hydra-foundation-хидратиращ-фон-дьо-тен-30-ml",
-      "instant-matte-foundation-матиращ-фон-дьо-тен-30-ml",
-      "perfect-hydra-foundation-хидратиращ-фон-дьо-тен-30-ml",
-      "smoothing-face-primer-изглаждащ-праймър-за-лице-15-ml",
-      "supreme-lip-treatment-балсам-за-устни-4-g",
-      "solar-defence-compact-foundation-spf-30-компактен-фон-дьо-тен-8-g",
-      "extra-lipstay-автоматичен-молив-за-устни-0-3-g",
-      "sculpt-lift-контуриращ-стик-7-g",
-      "blush-kiss-многофункционален-стик-за-лице-и-устни-7-g",
-      "light-go-хайлайтър-стик-4-g",
-      "argan-oil-nourishing-hair-mask-подхранваща-маска-за-коса-с-арганово-масло-150-ml",
-      "aloe-vera-98-first-aid-spray-спрей-за-първа-помощ-с-алое-вера-150-ml",
-      "whitening-toothpaste-with-aloe-vera-избелваща-паста-за-зъби-с-алое-вера-115-g",
-      "98-organic-aloe-vera-gel-гел-от-алое-вера-98-био-10-ml",
-      "face-scrub-gel-гел-скраб-за-лице-10-ml",
-      "power-black-toothpaste-with-activated-charcoal-паста-за-зъби-с-активен-въглен-10-ml",
-      "ichthammol-ointment-9-8-мехлем-с-ихтиол-30-ml",
-      "anti-itch-soothing-gel-успокояващ-гел-против-сърбеж-75-ml",
-      "balsamic-ointment-балсамов-мехлем-50-ml",
-      "buzzoff-лосион-срещу-насекоми-и-комари-150-ml",
-      "organic-aloe-vera-intimate-cleanser-интимен-почистващ-гел-с-био-алое-вера-260-ml"
-    ],
-    "productsCount": 41
+    "handpickedProducts": [],
+    "productsCount": 50
   },
   {
     "id": "gid://shopify/Collection/726098968921",
