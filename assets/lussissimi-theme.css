@@ -43,3 +43,23 @@ product-card [class*='__ptitle'] {
 product-card .price {
   font-weight: 500;
 }
+
+/* Second menu level: same type as the first row, one step heavier and fully black
+   so it stands out from the links below it. Third-level links keep their own style. */
+.mega-menu__column > div > .mega-menu__link {
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mega-menu__column > div > .mega-menu__link:hover {
+  color: var(--color-foreground-subdued);
+}
+
+.menu-drawer__menu-item.menu-drawer__menu-item--parent,
+.menu-drawer__menu-item.menu-drawer__menu-item--parent:hover {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
