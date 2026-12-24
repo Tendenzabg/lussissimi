@@ -1,0 +1,51 @@
+{%- comment -%}
+  Бутони Всички / Дамски / Мъжки / Унисекс над продуктите.
+  Показват се само в колекциите от настройката gender_tabs_collections и ползват филтъра «Пол».
+{%- endcomment -%}
+{%- liquid
+  assign show_tabs = false
+  for tab_collection in section.settings.gender_tabs_collections
+    if tab_collection.handle == collection.handle
+      assign show_tabs = true
+    endif
+  endfor
+
+  assign gender_filter = null
+  if show_tabs
+    for filter in collection.filters
+      if filter.param_name == 'filter.p.m.custom.gender'
+        assign gender_filter = filter
+      endif
+    endfor
+  endif
+  assign tab_values = 'Жени,Мъже,Унисекс' | split: ','
+  assign is_en = false
+  if request.locale.iso_code == 'en'
+    assign is_en = true
+  endif
+-%}
+{%- if gender_filter != null -%}
+  <style>
+    .bb-gender-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 20px; width: 100%; box-sizing: border-box; }
+    .bb-gender-tabs__link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--color-foreground, #000); color: var(--color-foreground, #000); text-decoration: none; font-size: 14px; line-height: 1.2; }
+    .bb-gender-tabs__link[aria-current='true'] { background: #861734; border-color: #861734; color: #fff; }
+    .bb-gender-tabs__link:focus-visible { outline: 2px solid #861734; outline-offset: 2px; }
+    @media (max-width: 749px) { .bb-gender-tabs { gap: 6px; padding-inline: var(--page-margin, 16px); } .bb-gender-tabs__link { flex: 1 1 auto; padding: 0 10px; font-size: 13px; } }
+  </style>
+  <nav class="bb-gender-tabs" aria-label="{% if is_en %}Shop by gender{% else %}Избор по пол{% endif %}">
+    <a class="bb-gender-tabs__link" href="{{ collection.url }}"{% if gender_filter.active_values.size == 0 %} aria-current="true"{% endif %}>{% if is_en %}All{% else %}Всички{% endif %}</a>
+    {%- for tab_value in tab_values -%}
+      {%- for filter_value in gender_filter.values -%}
+        {%- if filter_value.value == tab_value -%}
+          <a class="bb-gender-tabs__link" href="{{ collection.url }}?{{ gender_filter.param_name }}={{ filter_value.value | url_encode }}"{% if filter_value.active %} aria-current="true"{% endif %}>
+            {%- case tab_value -%}
+              {%- when 'Жени' -%}{% if is_en %}Women{% else %}Дамски{% endif %}
+              {%- when 'Мъже' -%}{% if is_en %}Men{% else %}Мъжки{% endif %}
+              {%- else -%}{% if is_en %}Unisex{% else %}Унисекс{% endif %}
+            {%- endcase -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

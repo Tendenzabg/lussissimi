@@ -1,3 +1,98 @@
+{%- liquid
+  # Препоръки от същата категория: първата колекция от списъка, в която е продуктът.
+  # Ред на избор: същият пол и аромат, после същият пол, после унисекс, после широката категория.
+  assign bb_current = section.settings.product | default: product
+  assign bb_use_picks = false
+  if section.settings.same_category and bb_current != blank
+    assign bb_handles = 'arabski-parfyumi,dizaynerski-parfyumi,nishovi-parfyumi,detski-parfyumi,kalafi-za-dzhobni-parfyumi,aromati-za-doma,grim,grija-za-liceto,grija-za-kosata,grija-za-tyaloto,damski-parfyumi,mazhki-parfyumi,uniseks-i-luks,krasota' | split: ','
+    assign bb_own_handles = bb_current.collections | map: 'handle'
+    assign bb_main_handle = ''
+    for bb_handle in bb_handles
+      if bb_own_handles contains bb_handle
+        assign bb_main_handle = bb_handle
+        break
+      endif
+    endfor
+
+    if bb_main_handle != ''
+      assign bb_same_vendor = false
+      assign bb_wide_handle = ''
+      case bb_main_handle
+        when 'arabski-parfyumi', 'dizaynerski-parfyumi', 'nishovi-parfyumi'
+          assign bb_wide_handle = 'originalni-parfyumi'
+        when 'grim', 'grija-za-liceto', 'grija-za-kosata', 'grija-za-tyaloto'
+          assign bb_wide_handle = 'krasota'
+        when 'damski-parfyumi', 'mazhki-parfyumi', 'uniseks-i-luks'
+          assign bb_same_vendor = true
+      endcase
+
+      assign bb_gender = bb_current.metafields.custom.gender.value | default: '' | append: ''
+      assign bb_family = bb_current.metafields.custom.olfactive_family.value | default: '' | append: '' | split: ',' | first | default: '' | strip
+      assign bb_name = bb_current.title | split: ' – ' | first | strip
+      assign bb_names = '|' | append: bb_name | append: '|'
+      assign bb_main_pool = collections[bb_main_handle].products
+      assign bb_wide_pool = null
+      if bb_wide_handle != ''
+        assign bb_wide_pool = collections[bb_wide_handle].products
+      endif
+      assign bb_picks = bb_main_pool | where: 'id', 0
+
+      for bb_pass in (1..5)
+        if bb_picks.size >= section.settings.max_products
+          break
+        endif
+        assign bb_pool = bb_main_pool
+        if bb_pass >= 4
+          assign bb_pool = bb_wide_pool
+        endif
+        for bb_item in bb_pool
+          if bb_item.id == bb_current.id or bb_item.available == false
+            continue
+          endif
+          if bb_same_vendor and bb_item.vendor != bb_current.vendor
+            continue
+          endif
+          assign bb_item_name = bb_item.title | split: ' – ' | first | strip
+          assign bb_item_key = '|' | append: bb_item_name | append: '|'
+          if bb_names contains bb_item_key
+            continue
+          endif
+
+          assign bb_item_gender = bb_item.metafields.custom.gender.value | default: '' | append: ''
+          assign bb_ok = false
+          case bb_pass
+            when 1
+              assign bb_item_family = bb_item.metafields.custom.olfactive_family.value | default: '' | append: ''
+              if bb_family != '' and bb_item_gender == bb_gender and bb_item_family contains bb_family
+                assign bb_ok = true
+              endif
+            when 2, 4
+              if bb_item_gender == bb_gender
+                assign bb_ok = true
+              endif
+            when 3, 5
+              if bb_gender == '' or bb_gender == 'Унисекс' or bb_item_gender == 'Унисекс' or bb_item_gender == ''
+                assign bb_ok = true
+              endif
+          endcase
+
+          if bb_ok
+            assign bb_one = bb_pool | where: 'id', bb_item.id
+            assign bb_picks = bb_picks | concat: bb_one
+            assign bb_names = bb_names | append: bb_item_name | append: '|'
+            if bb_picks.size >= section.settings.max_products
+              break
+            endif
+          endif
+        endfor
+      endfor
+
+      if bb_picks.size > 0
+        assign bb_use_picks = true
+      endif
+    endif
+  endif
+-%}
 
 <script
   src="{{ 'product-recommendations.js' | asset_url }}"
@@ -41,7 +136,7 @@
   data-product-id="{{ section.settings.product.id | default: product.id }}"
   data-intent="{{ section.settings.recommendation_type }}"
   data-testid="product-recommendations-section"
-  data-recommendations-performed="{{ recommendations.performed }}"
+  data-recommendations-performed="{% if bb_use_picks %}true{% else %}{{ recommendations.performed }}{% endif %}"
   data-hydration-key="product-recommendations-{{ section.id }}"
   {{ section.shopify_attributes }}
 >
@@ -73,9 +168,11 @@
       {% content_for 'blocks' %}
     </div>
 
-    {%- if recommendations.performed or section.settings.product == blank -%}
+    {%- if bb_use_picks or recommendations.performed or section.settings.product == blank -%}
       {% liquid
-        if section.settings.product == blank
+        if bb_use_picks
+          assign products = bb_picks
+        elsif section.settings.product == blank
           assign products = null
           # Onboarding mode: Show placeholder products
           for i in (1..section.settings.max_products)
@@ -146,7 +243,7 @@
             {% render 'resource-list-carousel',
               ref: 'resourceListCarousel',
               slides: slides,
-              slide_count: recommendations.products.size,
+              slide_count: products.size,
               settings: section.settings
             %}
         {% endcase %}
@@ -170,7 +267,7 @@
           {% render 'resource-list-carousel',
             ref: 'resourceListCarouselMobile',
             slides: slides,
-            slide_count: recommendations.products.size,
+            slide_count: products.size,
             settings: section.settings
           %}
         </div>
@@ -229,6 +326,12 @@
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "same_category",
+      "label": "Само продукти от същата категория",
+      "default": true
+    },
     {
       "type": "product",
       "id": "product",
