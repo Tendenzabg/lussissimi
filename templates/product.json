@@ -132,6 +132,8 @@
                   "name": "t:names.product_title",
                   "settings": {
                     "text": "<h1>{{ closest.product.title }}</h1>",
+                    "original_perfume_text": "",
+                    "original_perfume_text_en": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -174,12 +176,26 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "review_iccwE4": {
+                  "type": "review",
+                  "name": "t:names.product_review_stars",
+                  "settings": {
+                    "stars_style": "shaded",
+                    "show_number": true,
+                    "text_color": "",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "sku_i8hD9n",
                 "text_xrnftG",
-                "price_tVjtKg"
+                "price_tVjtKg",
+                "review_iccwE4"
               ]
             },
             "bb_promo_ship": {
@@ -387,6 +403,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p><strong>100% Произведено в Italy 🇮🇹</strong><br/>Chogan Group S.p.A.</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -468,6 +486,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p><strong>30% Чиста френска есенция</strong><br>Extrait de Parfum от Грас</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -549,6 +569,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p><strong>Доставка за 1–3 работни дни</strong><br>До адрес, офис или автомат с Еконт, Спиди и Pigeon</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -631,6 +653,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p><strong>Безплатна доставка за поръчки над 50€</strong><br/>Плащане при получаване</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -678,6 +702,8 @@
               "name": "t:names.product_description",
               "settings": {
                 "text": "{{ closest.product.description }}",
+                "original_perfume_text": "",
+                "original_perfume_text_en": "",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -753,6 +779,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Всички наши парфюми се произвеждат, бутилират и сертифицират в Италия от Chogan Group S.p.A. Ние съчетаваме най-добрите френски есенции с италианския усет за дизайн и стандарт, за да ви предложим продукт от световна класа.</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -792,6 +820,8 @@
                       "type": "text",
                       "settings": {
                         "text": "<p>Доставяме за 1–3 работни дни на територията на цяла България (за поръчки, направени до 15:00 ч. в работен ден). Можете да изберете доставка до личен адрес, офис/автомат на Еконт и Спиди или с Pigeon. Всички пратки се изпращат с включена опция \"Преглед преди плащане\". Плащате с наложен платеж (в брой или с карта) едва след като прегледате пратката.</p>",
+                        "original_perfume_text": "",
+                        "original_perfume_text_en": "",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -890,6 +920,8 @@
           "name": "t:names.header",
           "settings": {
             "text": "<h3>Може да ви хареса и</h3>",
+            "original_perfume_text": "",
+            "original_perfume_text_en": "",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
