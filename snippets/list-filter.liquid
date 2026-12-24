@@ -35,6 +35,16 @@
     assign is_vertical = true
   endif
   assign filter_param_name = filter.param_name | escape | replace: '.', '-'
+
+  # Long lists (e.g. fragrance notes) get a search field; notes start collapsed in the drawer
+  assign bb_searchable = false
+  if filter.values.size > 20 and is_swatch == false and is_image == false
+    assign bb_searchable = true
+  endif
+  assign bb_open = is_vertical
+  if in_drawer and filter.param_name contains '_notes' and active_value_count == 0
+    assign bb_open = false
+  endif
 -%}
 {% capture accordion_children %}
   <details
@@ -43,7 +53,7 @@
     {% if filter_style == 'horizontal' %}
       data-auto-close-details="desktop"
     {% endif %}
-    {% if filter_style == 'vertical' %}
+    {% if bb_open %}
       open
     {% endif %}
   >
@@ -159,6 +169,23 @@
           endif
         %}
 
+        {% if bb_searchable %}
+          <facet-search-component
+            class="facets__search"
+            data-skip-node-update="true"
+          >
+            <input
+              type="search"
+              class="facets__search-input"
+              placeholder="{{ 'content.search' | t }}"
+              aria-label="{{ 'content.search' | t }}: {{ filter.label | escape }}"
+              autocomplete="off"
+              on:change=""
+              data-skip-node-update="true"
+            >
+          </facet-search-component>
+        {% endif %}
+
         <div
           class="facets__inputs-wrapper{% if is_swatch or is_image or should_use_pills %} facets__inputs-wrapper--row{% endif %}"
           ref="showMoreContent"
@@ -201,6 +228,10 @@
             name="{{ filter.label }}"
           >
             {%- for value in filter.values -%}
+              {%- comment -%} „Изчерпано“ не се предлага като избор; остава само ако вече е активно. {%- endcomment -%}
+              {%- if filter.param_name == 'filter.v.availability' and value.value == '0' and value.active == false -%}
+                {%- continue -%}
+              {%- endif -%}
               {% liquid
                 assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index | replace: '.', '-' | append: '-' | append: filter_style | append: '-' | append: in_drawer
                 assign is_disabled = false
@@ -373,6 +404,7 @@
                       name: value.param_name,
                       value: value.value,
                       label: bb_vlabel,
+                      count: value.count,
                       checked: value.active,
                       id: input_id,
                       disabled: is_disabled,
@@ -430,15 +462,60 @@
 {% render 'accordion-custom-component',
   children: accordion_children,
   class: 'facets__item',
-  open: is_vertical,
-  open_by_default_on_desktop: is_vertical,
-  open_by_default_on_mobile: is_vertical,
+  open: bb_open,
+  open_by_default_on_desktop: bb_open,
+  open_by_default_on_mobile: bb_open,
   disable_animation_on_desktop: is_horizontal,
   close_with_escape: is_horizontal,
   data_filter_param_name: filter_param_name
 %}
 
 {% stylesheet %}
+  /* Values without matching products are hidden instead of shown as disabled */
+  .facets__inputs-list-item:has(input:disabled),
+  .facets__inputs-list-item[data-no-match] {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+  }
+
+  /* While searching, reach the values behind "show more" too */
+  .facets__search[data-searching] ~ * .facets__inputs-list-item:not([data-no-match], :has(input:disabled)) {
+    /* stylelint-disable-next-line declaration-no-important */
+    display: block !important;
+  }
+
+  .facets__search[data-searching] ~ * .show-more__button {
+    display: none;
+  }
+
+  .facets .checkbox__label-count {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+  }
+
+  .facets__search {
+    display: block;
+    padding-block-end: var(--padding-sm);
+  }
+
+  .facets--horizontal .facets__search {
+    @media screen and (min-width: 750px) {
+      padding: var(--padding-sm) var(--padding-sm) 0;
+    }
+  }
+
+  .facets__search-input {
+    width: 100%;
+    min-height: var(--minimum-touch-target);
+    padding-inline: var(--padding-sm);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-35-55));
+    border-radius: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-paragraph--family);
+    /* 16px keeps iOS from zooming into the field */
+    font-size: 1rem;
+  }
+
   .facets__bubble {
     display: inline-flex;
     align-items: center;

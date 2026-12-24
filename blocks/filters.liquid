@@ -30,6 +30,29 @@
   assign filters = filters | default: results.filters
   assign total_active_values = 0
 
+  # Показваме само филтри, които наистина стесняват избора в тази колекция:
+  # крием филтър с една-единствена стойност (освен ако е активен).
+  # bb_hidden съдържа имената на скритите филтри, оградени с "|".
+  assign bb_hidden = '|'
+  for filter in filters
+    if filter.type == 'price_range' or filter.active_values.size > 0
+      continue
+    endif
+    assign bb_useful = false
+    if filter.param_name == 'filter.v.availability'
+      for value in filter.values
+        if value.value == '1' and value.count > 0
+          assign bb_useful = true
+        endif
+      endfor
+    elsif filter.values.size > 1
+      assign bb_useful = true
+    endif
+    unless bb_useful
+      assign bb_hidden = bb_hidden | append: filter.param_name | append: '|'
+    endunless
+  endfor
+
   # Calculate facets margin style
   capture facets_margin_style
     echo '--facets-margin: 0px '
@@ -202,7 +225,19 @@
               {% assign total_active_values = 0 %}
 
               {% capture rendered_filters %}
+                {%- comment -%} Два прохода: първо основните филтри, ароматните нотки най-накрая. {%- endcomment -%}
+                {%- for bb_pass in (0..1) -%}
                 {%- for filter in filters -%}
+                  {%- liquid
+                    assign bb_key = '|' | append: filter.param_name | append: '|'
+                    assign bb_filter_pass = 0
+                    if filter.param_name contains '_notes'
+                      assign bb_filter_pass = 1
+                    endif
+                    if bb_hidden contains bb_key or bb_filter_pass != bb_pass
+                      continue
+                    endif
+                  -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid
@@ -235,6 +270,7 @@
                         render 'list-filter', filter: filter, filter_style: block_settings.filter_style, active_value_count: active_value_count, should_render_clear: should_render_clear, show_swatch_label: block_settings.show_swatch_label, sectionId: section.id
                       %}
                   {% endcase %}
+                {%- endfor -%}
                 {%- endfor -%}
               {% endcapture %}
 
@@ -472,7 +508,19 @@
                 {% assign total_active_values = 0 %}
                 {% assign is_active = false %}
 
+                {%- comment -%} Два прохода: първо основните филтри, ароматните нотки най-накрая. {%- endcomment -%}
+                {%- for bb_pass in (0..1) -%}
                 {%- for filter in filters -%}
+                  {%- liquid
+                    assign bb_key = '|' | append: filter.param_name | append: '|'
+                    assign bb_filter_pass = 0
+                    if filter.param_name contains '_notes'
+                      assign bb_filter_pass = 1
+                    endif
+                    if bb_hidden contains bb_key or bb_filter_pass != bb_pass
+                      continue
+                    endif
+                  -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid
@@ -494,6 +542,7 @@
                         render 'list-filter', filter: filter, filter_style: 'vertical', active_value_count: active_value_count, should_render_clear: false, in_drawer: true, sectionId: section.id
                       %}
                   {% endcase %}
+                {%- endfor -%}
                 {%- endfor -%}
               </div>
             {% endif %}
