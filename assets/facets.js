@@ -1002,3 +1002,57 @@ class FacetStatusComponent extends Component {
 if (!customElements.get('facet-status-component')) {
   customElements.define('facet-status-component', FacetStatusComponent);
 }
+
+/**
+ * Search field inside a long filter list (e.g. fragrance notes).
+ * Only narrows the visible checkboxes; it never submits the form.
+ */
+class FacetSearchComponent extends HTMLElement {
+  /** @type {MutationObserver | undefined} */
+  #observer;
+
+  connectedCallback() {
+    this.addEventListener('input', this.#filter);
+    this.addEventListener('keydown', this.#onKeyDown);
+
+    // Section updates reuse the list items for other values, so match them again.
+    const list = this.#root?.querySelector('.facets__inputs-list');
+    if (list) {
+      this.#observer = new MutationObserver(this.#filter);
+      this.#observer.observe(list, { childList: true, subtree: true, attributeFilter: ['data-label'] });
+    }
+  }
+
+  disconnectedCallback() {
+    this.removeEventListener('input', this.#filter);
+    this.removeEventListener('keydown', this.#onKeyDown);
+    this.#observer?.disconnect();
+  }
+
+  get #root() {
+    return this.closest('facet-inputs-component');
+  }
+
+  #filter = () => {
+    const root = this.#root;
+    const input = this.querySelector('input');
+    if (!root || !input) return;
+
+    const query = input.value.trim().toLocaleLowerCase();
+    this.toggleAttribute('data-searching', query !== '');
+
+    for (const item of root.querySelectorAll('.facets__inputs-list-item')) {
+      const label = item.querySelector('input')?.dataset.label ?? '';
+      item.toggleAttribute('data-no-match', query !== '' && !label.toLocaleLowerCase().includes(query));
+    }
+  };
+
+  /** @param {KeyboardEvent} event */
+  #onKeyDown = (event) => {
+    if (event.key === 'Enter') event.preventDefault();
+  };
+}
+
+if (!customElements.get('facet-search-component')) {
+  customElements.define('facet-search-component', FacetSearchComponent);
+}

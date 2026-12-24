@@ -5,6 +5,7 @@
   @param {string} name - input name attribute
   @param {string} value - input value attribute
   @param {string} label - label text
+  @param {number} [count] - optional number shown after the label, e.g. matching products
   @param {boolean} checked - whether the input is checked
   @param {string} events - event attributes for the input, e.g. 'on:click="/action"'
   @param {boolean} disabled - whether the input is disabled
@@ -55,6 +56,6 @@
     {% endif %}
   >
     {{ 'icon-checkmark.svg' | inline_asset_content }}
-    <span class="checkbox__label-text">{{- label -}}</span>
+    <span class="checkbox__label-text">{{- label -}}{%- if count != blank %} <span class="checkbox__label-count">({{ count }})</span>{%- endif -%}</span>
   </label>
 </div>
