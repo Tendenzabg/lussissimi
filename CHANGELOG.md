@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.58 — 2026-12-24
+- Snapshot del tema online `lussissimi/claude/theme-v1.57` (MAIN, 214607069529), dopo la pubblicazione delle 13:22 UTC.
+- Pagina «Марки»: indice A–Z dei marchi (`sections/lussissimi-brands.liquid`, `templates/page.marki.json`); home aggiornata (`templates/index.json`). Online dal 23/12.
+- Filtri delle collezioni: numero di prodotti accanto ai valori, campo di ricerca nelle liste lunghe (note olfattive), filtri e valori inutili nascosti, note in fondo.
+- Menu: seconda riga in maiuscolo, nera e semigrassetto su desktop e mobile (`assets/lussissimi-theme.css`).
+- Recensioni Judge.me: stelle sotto il prezzo e riquadro recensioni in `product.json`, `product.cosmetics.json` e `product.original-perfume.json`; blocchi app in `config/settings_data.json` (anche Microsoft Clarity).
+- «Може да ви хареса и»: solo prodotti della stessa categoria, con precedenza a stesso genere e famiglia olfattiva (`sections/product-recommendations.liquid`).
+- Pulsanti Всички / Дамски / Мъжки / Унисекс in «Дизайнерски парфюми» (`snippets/collection-gender-tabs.liquid`).
+- `docs/backup-v1.58/`: copia di riferimento dei 7 menu e delle regole delle 47 collezioni (non fanno parte del tema).
+- Verifica: 498 file del tema confrontati (md5) con Shopify: identici; in `page.marki.json` cambia solo il commento iniziale che Shopify aggiunge su GitHub. Controllate sul sito home BG/EN, «Дизайнерски парфюми» BG/EN, «Марки», carrello e una scheda prodotto: nessun errore Liquid. Theme Check non disponibile.
+
 ## v1.57 — 2026-12-23
 - Bozza Shopify 214606184793, duplicata dal tema MAIN 214444605785 (base snapshot v1.56).
 - Nuovo template `product.original-perfume.json`: rimosse le dichiarazioni specifiche Chogan/Olfazeta, l'intro generico e il disclaimer di ispirazione; badge «100% оригинални парфюми» / «100% authentic perfumes», conservati acquisto, descrizione prodotto, note olfattive e spedizione.
