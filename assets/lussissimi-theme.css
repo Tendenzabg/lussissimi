@@ -77,3 +77,19 @@ product-card .price {
   vertical-align: middle;
   white-space: nowrap;
 }
+
+/* On product cards the percent sits on the photo, top left (blocks/_product-card-gallery.liquid).
+   The one next to the price returns only when another format is selected, because the photo badges hide then. */
+.bb-card-percent {
+  padding: 0.25em 0.5em;
+  background: #861734;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+product-card:not([data-bb-alternate-format]):has(.bb-card-percent) .bb-discount-percent {
+  display: none;
+}
