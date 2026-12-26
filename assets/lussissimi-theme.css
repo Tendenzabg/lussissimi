@@ -93,3 +93,10 @@ product-card .price {
 product-card:not([data-bb-alternate-format]):has(.bb-card-percent) .bb-discount-percent {
   display: none;
 }
+
+/* Mobile collections: hide the text sale badge, keep the discount percentage and the sold-out badge. */
+@media screen and (max-width: 749px) {
+  main[data-template^="collection"] .product-badges__badge.color-custom-badge-sale {
+    display: none;
+  }
+}
