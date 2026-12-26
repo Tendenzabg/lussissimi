@@ -12,12 +12,15 @@
 {% liquid
   assign block_settings = block.settings
   assign rendered_text = block_settings.text
-  if template.name == 'product' and template.suffix == 'original-perfume'
+  if template.name == 'product' and template.suffix contains 'original-'
     if request.locale.iso_code == 'en' and block_settings.original_perfume_text_en != blank
       assign rendered_text = block_settings.original_perfume_text_en
     elsif block_settings.original_perfume_text != blank
       assign rendered_text = block_settings.original_perfume_text
     endif
+  endif
+  if template.suffix == 'original-cosmetics'
+    assign rendered_text = rendered_text | replace: 'оригинални парфюми', 'оригинални продукти' | replace: 'authentic perfumes', 'authentic products'
   endif
   assign plain_text = rendered_text | strip_newlines | strip
   assign visible_text = plain_text | strip_html
