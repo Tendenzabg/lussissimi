@@ -808,6 +808,14 @@
                 "a2"
               ]
             },
+            "bb_pack_dims": {
+              "type": "custom-liquid",
+              "name": "Размери с опаковка",
+              "settings": {
+                "custom_liquid": "{%- assign bb_pd = product.metafields.custom.package_dimensions.value -%}{%- if bb_pd != blank -%}<p class=\"bb-packdims\" style=\"margin:0;font-size:.875rem\">{% if request.locale.iso_code == 'en' %}<strong>Dimensions with packaging</strong> (W × H × D): {{ bb_pd | escape }}{% else %}<strong>Размери с опаковка</strong> (Ш × В × Д): {{ bb_pd | replace: 'mm', 'мм' | escape }}{% endif %}</p>{%- endif -%}"
+              },
+              "blocks": {}
+            },
             "bb_techsheet": {
               "type": "custom-liquid",
               "settings": {
@@ -834,6 +842,7 @@
             "bb_trust",
             "bb_intro",
             "text_aEtTtq",
+            "bb_pack_dims",
             "bb_accordion",
             "bb_techsheet"
           ]
