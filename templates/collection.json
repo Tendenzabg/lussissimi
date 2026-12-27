@@ -17,6 +17,8 @@
           "name": "t:names.title",
           "settings": {
             "text": "<h1>{{ closest.collection.title }}</h1>",
+            "original_perfume_text": "",
+            "original_perfume_text_en": "",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -44,6 +46,8 @@
           "disabled": true,
           "settings": {
             "text": "{{ closest.collection.description }}",
+            "original_perfume_text": "",
+            "original_perfume_text_en": "",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -205,16 +209,48 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "text_GkNRtz": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p><strong>{{ closest.product.metafields.custom.brand_name.value }}</strong></p>",
+                "original_perfume_text": "",
+                "original_perfume_text_en": "",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "card-gallery",
             "product_title_4nY4eT",
-            "price_EzJzMm"
+            "price_EzJzMm",
+            "text_GkNRtz"
           ]
         }
       },
       "settings": {
+        "gender_tabs_collections": [
+          "dizaynerski-parfyumi"
+        ],
         "layout_type": "grid",
         "product_card_size": "medium",
         "mobile_product_card_size": "small",
@@ -228,10 +264,7 @@
         "padding-inline-end": 0,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
-        "padding-block-end": 32,
-        "gender_tabs_collections": [
-          "dizaynerski-parfyumi"
-        ]
+        "padding-block-end": 32
       }
     },
     "section_mqrLcg": {
@@ -243,6 +276,8 @@
           "disabled": true,
           "settings": {
             "text": "<h1>{{ closest.collection.title }}</h1>",
+            "original_perfume_text": "",
+            "original_perfume_text_en": "",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -269,6 +304,8 @@
           "name": "t:names.description",
           "settings": {
             "text": "{{ closest.collection.description }}",
+            "original_perfume_text": "",
+            "original_perfume_text_en": "",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
