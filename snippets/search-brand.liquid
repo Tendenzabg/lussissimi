@@ -1,0 +1,53 @@
+{%- doc -%}
+  Returns the handle of the original brand a customer searched for, or nothing.
+  A new brand is recognised by its vendor name; other spellings go in `aliases`.
+  Chogan is left out: its products are inspired by the brands, not originals.
+
+  @param {string} terms - What the customer typed
+  @param {boolean} [partial] - Also match the start of a name, for suggestions while typing
+{%- enddoc -%}
+{%- liquid
+  assign typed = terms | strip | downcase | handleize
+  assign typed_size = typed | size
+  assign found = ''
+  assign found_count = 0
+
+  assign aliases = 'afnan:афнан;al-haramain:ал-харамейн,ал-харамаин,haramain;armaf:армаф;bvlgari:булгари,bulgari;carolina-herrera:каролина-херера;cartier:картие;chanel:шанел;dior:диор,christian-dior,кристиан-диор;emporio-armani:емпорио-армани,armani,армани,giorgio-armani;french-avenue:френч-авеню;givenchy:живанши;gucci:гучи;guerlain:герлен;hermes:хермес,ермес;hugo-boss:хуго-бос,boss,бос;issey-miyake:исей-мияке,иссей-мияке;jean-paul-gaultier:жан-пол-готие,gaultier,готие,jpg;jimmy-choo:джими-чу;kenzo:кензо;lancome:ланком;lattafa:латафа;maison-alhambra:мезон-алхамбра;montale:монтал,монтале;montblanc:монблан,mont-blanc,мон-блан;nasomatto:насомато;prada:прада;rabanne:рабан,paco-rabanne,пако-рабан;rasasi:расаси;salvatore-ferragamo:салваторе-ферагамо,ferragamo,ферагамо;shiseido:шисейдо;tom-ford:том-форд;trussardi:трусарди;valentino:валентино;versace:версаче;xerjoff:ксерджоф;yves-saint-laurent:ив-сен-лоран,ysl,saint-laurent,сен-лоран' | split: ';'
+
+  if typed_size > 1
+    for vendor in shop.vendors
+      assign vendor_handle = vendor | handleize
+      if vendor_handle == 'chogan'
+        continue
+      endif
+      assign names = vendor_handle
+      for row in aliases
+        assign parts = row | split: ':'
+        if parts[0] == vendor_handle
+          assign names = names | append: ',' | append: parts[1]
+          break
+        endif
+      endfor
+      assign names = names | split: ','
+      if names contains typed
+        assign found = vendor_handle
+        assign found_count = 1
+        break
+      endif
+      if partial and typed_size > 2
+        for name in names
+          assign start = name | slice: 0, typed_size
+          if start == typed
+            assign found = vendor_handle
+            assign found_count = found_count | plus: 1
+            break
+          endif
+        endfor
+      endif
+    endfor
+  endif
+
+  if found_count == 1
+    echo found
+  endif
+-%}

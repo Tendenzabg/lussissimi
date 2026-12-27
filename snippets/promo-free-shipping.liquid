@@ -3,7 +3,8 @@
   Controlled by theme settings in Cart > "Промоция: безплатна доставка":
   promo_ship_enabled, promo_ship_end (YYYY-MM-DD, last day included), promo_ship_text_bg, promo_ship_text_en,
   promo_ship_collections (comma-separated collection handles, empty = all).
-  Hidden automatically after the end date (server date + client-side check).
+  After the end date the product page and collections show the permanent rule (free_shipping_threshold),
+  and the cart shows its progress bar (server date + client-side check).
 
   @param {string} place - 'product', 'collection' or 'cart'
 {% enddoc %}
@@ -14,6 +15,12 @@
     assign promo_end = settings.promo_ship_end | strip | remove: '-' | plus: 0
     if promo_end == 0 or promo_today <= promo_end
       assign promo_active = true
+    elsif place != 'cart' and settings.free_shipping_threshold > 0
+      comment
+        After the last day the banner stays, with the permanent rule instead of the promotion.
+      endcomment
+      assign promo_active = true
+      assign promo_ended = true
     endif
   endif
 
@@ -35,11 +42,19 @@
     assign promo_days_one = 'Последен ден!'
     assign promo_days_many = 'дни остават'
   endif
+
+  assign promo_after = 'content.free_shipping_over' | t: amount: settings.free_shipping_threshold
+  assign promo_last_day = settings.promo_ship_end | strip
+  if promo_ended
+    assign promo_text = promo_after
+    assign promo_last_day = ''
+  endif
 -%}
 {%- if promo_active and promo_text != blank -%}
   <div
     class="promo-ship promo-ship--{{ place }}"
-    data-promo-end="{{ settings.promo_ship_end | strip }}"
+    data-promo-end="{{ promo_last_day }}"
+    {% if place != 'cart' and settings.free_shipping_threshold > 0 %}data-after="{{ promo_after | escape }}"{% endif %}
     data-one="{{ promo_days_one | escape }}"
     data-many="{{ promo_days_many | escape }}"
   >
@@ -59,7 +74,11 @@
         if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
         var endTime = new Date(end + 'T23:59:59+02:00').getTime();
         var left = endTime - Date.now();
-        if (left < 0) { el.hidden = true; return; }
+        if (left < 0) {
+          var after = el.getAttribute("data-after");
+          if (after) { el.querySelector(".promo-ship__text").textContent = after; } else { el.hidden = true; }
+          return;
+        }
         var cd = el.querySelector('.promo-ship__countdown');
         if (!cd) return;
         var days = Math.ceil(left / 86400000);

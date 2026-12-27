@@ -4,6 +4,7 @@
   Outputs FAQPage structured data from the same blocks.
 {%- endcomment -%}
 
+{%- capture promo_active -%}{% render 'free-shipping-promo-active' %}{%- endcapture -%}
 <div class="lsx-faq">
   <div class="lsx-faq__inner">
     <div class="lsx-faq__head">
@@ -14,12 +15,22 @@
 
     <div class="lsx-faq__list">
       {%- for block in section.blocks -%}
+        {%- liquid
+          assign faq_answer = block.settings.answer
+          if promo_active contains 'true'
+            if request.locale.iso_code == 'en'
+              assign faq_answer = block.settings.promo_answer_en | default: faq_answer
+            else
+              assign faq_answer = block.settings.promo_answer | default: faq_answer
+            endif
+          endif
+        -%}
         <details class="lsx-faq__item" {{ block.shopify_attributes }}>
           <summary class="lsx-faq__question">
             <span>{{ block.settings.question | escape }}</span>
             <span class="lsx-faq__icon" aria-hidden="true"></span>
           </summary>
-          <div class="lsx-faq__answer">{{ block.settings.answer }}</div>
+          <div class="lsx-faq__answer">{{ faq_answer }}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -44,12 +55,22 @@
       "@type": "FAQPage",
       "mainEntity": [
         {%- for block in section.blocks -%}
+        {%- liquid
+          assign faq_answer = block.settings.answer
+          if promo_active contains 'true'
+            if request.locale.iso_code == 'en'
+              assign faq_answer = block.settings.promo_answer_en | default: faq_answer
+            else
+              assign faq_answer = block.settings.promo_answer | default: faq_answer
+            endif
+          endif
+        -%}
           {
             "@type": "Question",
             "name": {{ block.settings.question | json }},
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": {{ block.settings.answer | strip_html | strip | json }}
+              "text": {{ faq_answer | strip_html | strip | json }}
             }
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
@@ -267,6 +288,17 @@
           "type": "richtext",
           "id": "answer",
           "label": "Отговор"
+        },
+        {
+          "type": "richtext",
+          "id": "promo_answer",
+          "label": "Отговор по време на промоцията (BG)",
+          "info": "Излиза, докато тече промоцията „Безплатна доставка“."
+        },
+        {
+          "type": "richtext",
+          "id": "promo_answer_en",
+          "label": "Отговор по време на промоцията (EN)"
         }
       ]
     }

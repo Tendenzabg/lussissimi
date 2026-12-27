@@ -4,6 +4,16 @@
 
 {%- assign block_settings = block.settings -%}
 {%- assign announcement_text = block_settings.text -%}
+{%- if block_settings.follow_free_shipping_promo -%}
+  {%- capture promo_active -%}{% render 'free-shipping-promo-active' %}{%- endcapture -%}
+  {%- if promo_active contains 'true' -%}
+    {%- if request.locale.iso_code == 'en' -%}
+      {%- assign announcement_text = settings.promo_ship_text_en | default: announcement_text -%}
+    {%- else -%}
+      {%- assign announcement_text = settings.promo_ship_text_bg | default: announcement_text -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 {%- if template.name == 'product' and template.suffix contains 'original-' -%}
   {%- if block_settings.hide_on_original_perfume -%}
     {%- assign announcement_text = '' -%}
@@ -69,6 +79,13 @@
       "id": "text",
       "label": "t:settings.text",
       "default": "t:text_defaults.shop_our_latest_arrivals"
+    },
+    {
+      "type": "checkbox",
+      "id": "follow_free_shipping_promo",
+      "label": "Показвай текста на промоцията",
+      "info": "Докато тече промоцията „Безплатна доставка“, вместо този текст излиза нейният.",
+      "default": false
     },
     {
       "type": "checkbox",

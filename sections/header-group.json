@@ -34,6 +34,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
+            "follow_free_shipping_promo": true,
             "text": "Безплатна доставка за поръчки над 50 евро.",
             "link": "",
             "font": "var(--font-subheading--family)",

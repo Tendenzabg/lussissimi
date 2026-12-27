@@ -130,6 +130,10 @@
     "back_to_main_menu": "Назад към главното меню"
   },
   "content": {
+    "free_shipping_over": "Безплатна доставка за поръчки над {{ amount }} евро",
+    "search_brand_originals": "Оригинални продукти {{ brand }}",
+    "search_brand_view_all": "Виж всички ({{ count }})",
+    "search_brand_more": "Още резултати",
     "delivery_choice": "Доставка до офис, автомат или адрес. Избирате, след като въведете адреса си.",
     "free_shipping_remaining": "Добавете още {{ amount }} за безплатна доставка",
     "free_shipping_unlocked": "Поздравления! Имате безплатна доставка!",

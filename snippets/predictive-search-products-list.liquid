@@ -5,6 +5,7 @@
   @param {object[]} products - array of products
   @param {string[]} [order_ids] - array of product ids
   @param {number} [limit] - limit of products to display
+  @param {number} [lead_size] - how many products at the start were put first by hand; repeats of them further on are skipped
   @param {string} [products_test_id] - a playwright test id, used to differentiate empty state from 'real' search results
 {%- enddoc -%}
 {%- liquid
@@ -92,7 +93,20 @@
       {% liquid
         assign limit = limit | default: 8
       %}
-      {% for product in products limit: limit %}
+      {% assign lead_ids = ',' %}
+      {% assign shown = 0 %}
+      {% for product in products %}
+        {%- liquid
+          assign id_key = product.id | prepend: ',' | append: ','
+          if lead_size > 0 and forloop.index > lead_size and lead_ids contains id_key
+            continue
+          endif
+          if shown >= limit
+            break
+          endif
+          assign shown = shown | plus: 1
+          assign lead_ids = lead_ids | append: product.id | append: ','
+        -%}
         <li
           class="predictive-search-results__card predictive-search-results__card--product"
           ref="resultsItems[]"

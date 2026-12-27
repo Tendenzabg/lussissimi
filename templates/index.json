@@ -2040,7 +2040,9 @@
           "type": "question",
           "settings": {
             "question": "Има ли безплатна доставка?",
-            "answer": "<p>Да. Доставката е безплатна за поръчки над 50 евро.</p>"
+            "answer": "<p>Да. Доставката е безплатна за поръчки над 50 евро.</p>",
+            "promo_answer": "<p>Да. До 31 декември доставката е безплатна за всички поръчки, а след това за поръчки над 50 евро.</p>",
+            "promo_answer_en": "<p>Yes. Until 31 December delivery is free on all orders, and after that on orders over €50.</p>"
           }
         }
       },

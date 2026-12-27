@@ -39,6 +39,42 @@
       {% if search.results_count > 0 %}
         {% content_for 'block', type: 'filters', id: 'filters', results: search, results_size: search.results_count %}
         {% assign products = search.results | where: 'object_type', 'product' %}
+
+        {%- liquid
+          comment
+            Brand search ("dior", "диор"): the original products of the brand come first, then the other results.
+            Only for the default order without filters, so sorting and filtering keep working as usual.
+          endcomment
+          assign lead_limit = 24
+          assign lead_size = 0
+          assign lead_ids = ''
+          assign lead_active = true
+          for filter in search.filters
+            if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+              assign lead_active = false
+            endif
+          endfor
+          if search.sort_by != blank and search.sort_by != 'relevance'
+            assign lead_active = false
+          endif
+          if lead_active
+            capture lead_handle
+              render 'search-brand', terms: search.terms
+            endcapture
+            assign lead_handle = lead_handle | strip
+            if lead_handle != blank
+              assign lead_collection = collections[lead_handle]
+              assign lead_products = lead_collection.products | where: 'id' | slice: 0, lead_limit
+              if lead_products.size > 0
+                assign lead_ids = lead_products | map: 'id' | join: ',' | prepend: ',' | append: ','
+                if paginate.current_page == 1
+                  assign lead_size = lead_products.size
+                  assign products = lead_products | concat: products
+                endif
+              endif
+            endif
+          endif
+        -%}
       {% else %}
         {% assign collection = settings.empty_state_collection | default: collections.all %}
         {% assign default_title = 'content.search_results_resource_products' | t %}
@@ -47,7 +83,31 @@
       {% endif %}
 
       {% capture children %}
+        {% assign shown = 0 %}
         {% for product in products %}
+          {%- liquid
+            assign id_key = product.id | prepend: ',' | append: ','
+            if forloop.index > lead_size and lead_ids != blank and lead_ids contains id_key
+              continue
+            endif
+            assign shown = shown | plus: 1
+          -%}
+          {%- if lead_size > 0 and forloop.first -%}
+            <li class="search-brand-heading">
+              <h2 class="h4">{{ 'content.search_brand_originals' | t: brand: lead_collection.title }}</h2>
+              {%- if lead_collection.products_count > lead_size -%}
+                <a href="{{ lead_collection.url }}">
+                  {{- 'content.search_brand_view_all' | t: count: lead_collection.products_count -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if lead_size > 0 and shown > lead_size and more_heading == null -%}
+            {%- assign more_heading = true -%}
+            <li class="search-brand-heading">
+              <h2 class="h4">{{ 'content.search_brand_more' | t }}</h2>
+            </li>
+          {%- endif -%}
           <li
             id="{{ section.id }}-{{ product.id }}"
             class="product-grid__item product-grid__item--{{ forloop.index0 }}"
@@ -63,6 +123,10 @@
             %}
           </li>
         {% endfor %}
+        {% if shown == 0 %}
+          {% comment %} Keeps infinite scroll going when every product of this page is already shown on page 1. {% endcomment %}
+          <li style="display: none;" data-page="{{ paginate.current_page }}" ref="cards[]"></li>
+        {% endif %}
       {% endcapture %}
 
       {% render 'product-grid',
@@ -76,6 +140,13 @@
     {% endpaginate %}
   </div>
 </results-list>
+
+{% style %}
+  .search-brand-heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-block: 8px; }
+  .search-brand-heading h2 { margin: 0; }
+  .search-brand-heading a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  @media screen and (max-width: 749px) { .search-brand-heading { padding-inline: 16px; } }
+{% endstyle %}
 
 {% schema %}
 {

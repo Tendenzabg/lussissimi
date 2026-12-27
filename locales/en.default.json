@@ -163,6 +163,10 @@
     }
   },
   "content": {
+    "free_shipping_over": "Free delivery on orders over €{{ amount }}",
+    "search_brand_originals": "Original {{ brand }} products",
+    "search_brand_view_all": "See all ({{ count }})",
+    "search_brand_more": "More results",
     "delivery_choice": "Delivery to an office, locker or address. You choose after entering your address.",
     "free_shipping_remaining": "Add {{ amount }} more for free shipping",
     "free_shipping_unlocked": "You have free shipping!",

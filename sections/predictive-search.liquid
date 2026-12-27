@@ -40,6 +40,21 @@
       </div>
 
       {% if predictive_search.performed %}
+        {%- liquid
+          comment
+            Brand typed in the search box: its original products come first in the suggestions.
+          endcomment
+          assign lead_size = 0
+          capture lead_handle
+            render 'search-brand', terms: predictive_search.terms, partial: true
+          endcapture
+          assign lead_handle = lead_handle | strip
+          if lead_handle != blank
+            assign lead_products = collections[lead_handle].products | where: 'id' | slice: 0, 8
+            assign lead_size = lead_products.size
+          endif
+          assign search_results_count = search_results_count | plus: lead_size
+        -%}
         {% if predictive_search.resources.queries.size > 0 %}
           <ul
             class="predictive-search-results__list predictive-search-results__wrapper predictive-search-results__wrapper-queries list-unstyled"
@@ -65,11 +80,14 @@
         {% endif %}
 
         {%- if search_results_count > 0 -%}
-          {% if predictive_search.resources.products.size > 0 %}
+          {% if predictive_search.resources.products.size > 0 or lead_size > 0 %}
             {%- liquid
               assign title = 'content.search_results_resource_products' | t
-              assign products = predictive_search.resources.products
-              render 'predictive-search-products-list', title: title, products: products
+              assign products = predictive_search.resources.products | where: 'id'
+              if lead_size > 0
+                assign products = lead_products | concat: products
+              endif
+              render 'predictive-search-products-list', title: title, products: products, lead_size: lead_size
             -%}
           {% endif %}
 
@@ -126,6 +144,7 @@
       {% if predictive_search.performed %}
         {%- if search_results_count > 0 -%}
           {% assign total_results = predictive_search.resources.products.size
+            | plus: lead_size
             | plus: predictive_search.resources.collections.size
             | plus: predictive_search.resources.pages.size
             | plus: predictive_search.resources.articles.size
