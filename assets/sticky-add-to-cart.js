@@ -123,15 +123,15 @@ class StickyAddToCartComponent extends Component {
       const [entry] = entries;
       if (!entry) return;
 
-      // Only show sticky bar if buy buttons have been scrolled past (above viewport)
+      // Show the sticky bar once the buy buttons are scrolled past; on phones also before they are reached
       if (!entry.isIntersecting && !this.#isStuck) {
         // Check if the element is above the viewport (scrolled past) or below (not yet reached)
         const rect = entry.target.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top < 0) {
+        if (rect.bottom < 0 || rect.top < 0 || matchMedia('(max-width: 749px)').matches) {
           if (this.#isChatActive()) return;
           this.#showStickyBar();
         }
-        // If rect.top >= 0, element is below viewport - don't show sticky bar yet
+        // On larger screens the bar waits until the buttons are scrolled past
       } else if (entry.isIntersecting && this.#isStuck) {
         this.#hiddenByBottom = false;
         this.#hideStickyBar();

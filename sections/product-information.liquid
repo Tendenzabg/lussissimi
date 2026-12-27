@@ -138,6 +138,11 @@
               {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
             </span>
           {% endif %}
+          {% if current_variant.available %}
+            <span class="sticky-add-to-cart__short-label">
+              {%- if request.locale.iso_code == "en" -%}Add{%- else -%}Добави{%- endif -%}
+            </span>
+          {% endif %}
           <span class="add-to-cart-text__content">
             <span>
               {%- if current_variant.available -%}
@@ -292,6 +297,10 @@
   }
 
   /* Mobile adjustments */
+  .sticky-add-to-cart__short-label {
+    display: none;
+  }
+
   @media screen and (max-width: 749px) {
     .sticky-add-to-cart__bar {
       bottom: 0;
@@ -312,6 +321,21 @@
       display: none;
     }
 
+    .sticky-add-to-cart__short-label {
+      display: inline;
+    }
+
+    /* Room for the name: the old price and the discount badge stay on the page itself */
+    .sticky-add-to-cart__bar .sticky-add-to-cart__price .compare-at-price,
+    .sticky-add-to-cart__bar .sticky-add-to-cart__price .bb-discount-percent {
+      display: none;
+    }
+
+    /* Keep the Google store badge above the bar */
+    body:has(.sticky-add-to-cart__bar[data-stuck="true"]) #google-merchantwidget-iframe-wrapper {
+      bottom: calc(90px + var(--safe-area-inset-bottom, 0px)) !important;
+    }
+
     .sticky-add-to-cart__info[data-has-image='false'] {
       padding-inline-start: 0;
     }
@@ -322,6 +346,7 @@
 
     .sticky-add-to-cart__button {
       padding: var(--padding-lg);
+      white-space: nowrap;
     }
 
     .sticky-add-to-cart__price {
@@ -329,7 +354,8 @@
     }
 
     .sticky-add-to-cart__button {
-      width: var(--height-buy-buttons);
+      width: auto;
+      min-width: var(--height-buy-buttons);
     }
 
     sticky-add-to-cart:not([data-variant-available='true']) .add-to-cart-text__content {

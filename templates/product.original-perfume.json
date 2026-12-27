@@ -110,6 +110,7 @@
               "blocks": {
                 "sku_i8hD9n": {
                   "type": "sku",
+                  "disabled": true,
                   "name": "t:names.product_sku",
                   "settings": {
                     "type_preset": "",
