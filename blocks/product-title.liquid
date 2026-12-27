@@ -13,6 +13,9 @@
   >
     {% render 'text', fallback_text: product_title, block: block %}
   </a>
+  {%- unless template.name == "product" and product.id == closest.product.id -%}
+    {%- render "card-notes", product: closest.product -%}
+  {%- endunless -%}
 {% endif %}
 
 {% schema %}

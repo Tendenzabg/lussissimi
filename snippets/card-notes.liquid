@@ -1,0 +1,46 @@
+{%- doc -%}
+  One top, one heart and one base note under the product title on cards.
+  In each list a note named in the product title wins, otherwise the first stored one.
+  Prints nothing without notes.
+
+  @param {object} product - The product object
+{%- enddoc -%}
+{%- liquid
+  assign note_lists = 'top_notes,heart_notes,base_notes' | split: ','
+  assign title_text = product.title | downcase
+  assign picked = '|'
+  for list_key in note_lists
+    assign level_note = ''
+    for note in product.metafields.custom[list_key].value
+      assign note_key = '|' | append: note | append: '|'
+      assign note_size = note | split: ' (' | first | size
+      if note_size > 22 or picked contains note_key
+        continue
+      endif
+      assign note_text = note | downcase
+      if title_text contains note_text
+        assign level_note = note
+        break
+      endif
+      if level_note == ''
+        assign level_note = note
+      endif
+    endfor
+    if level_note != ''
+      assign picked = picked | append: level_note | append: '|'
+    endif
+  endfor
+  assign card_notes = picked | split: '|'
+-%}
+{%- capture notes_text -%}
+  {%- for note in card_notes -%}
+    {%- if note == blank -%}{%- continue -%}{%- endif -%}
+    {%- capture note_label -%}{%- render 'bb-tr', text: note -%}{%- endcapture -%}
+    <span style="white-space: nowrap;">{{ note_label | strip | split: ' (' | first }}{% unless forloop.last %} ·{% endunless %}</span>{{ ' ' }}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if notes_text contains '<span' -%}
+  <p class="card-notes" style="width: 100%; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: rgb(var(--color-foreground-rgb) / 0.7);">
+    {{- notes_text -}}
+  </p>
+{%- endif -%}
