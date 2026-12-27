@@ -108,7 +108,7 @@
         {%- endif -%}
         {%- if block_settings.show_number -%}
           {{- rating_count }}
-          {{ 'content.reviews' | t }}
+          {% assign review_total = rating_count.value | default: rating_count | plus: 0 %}{% if review_total == 1 %}{{ 'content.reviews_one' | t }}{% else %}{{ 'content.reviews' | t }}{% endif %}
         {%- endif -%}
       </p>
     {%- endif -%}

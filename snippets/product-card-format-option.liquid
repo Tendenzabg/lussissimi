@@ -35,7 +35,7 @@
       {% endif %}
     {% endif %}
   >
-  <span>{{ 'content.product_card_size_ml' | t: size: size_ml }}{% if refill %} ↻{% endif %}</span>
+  <span>{{ 'content.product_card_size_ml' | t: size: size_ml }}{% if refill %}<small class="bb-cardbuy__refill">{{ 'content.product_card_refill' | t }}</small>{% endif %}</span>
   {%- if template.name == 'collection' or template.name == 'index' -%}
     <template class="bb-cardbuy__price-template">
       {% render 'price', product_resource: format_product, show_unit_price: true, show_sale_price_first: true %}
