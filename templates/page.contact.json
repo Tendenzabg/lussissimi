@@ -64,7 +64,7 @@
           "type": "text",
           "name": "Телефон и имейл",
           "settings": {
-            "text": "<p>Телефон: <a href=\"tel:+359895644308\">+359 895 644 308</a></p><p>Имейл: <a href=\"mailto:info@lussissimi.com\">info@lussissimi.com</a></p>",
+            "text": "<p>Телефон: <a href=\"tel:+359895644308\">+359 895 644 308</a><br/>Понеделник–петък, 10:00–17:00 ч.<br/>Събота и неделя: почивни дни</p><p>Имейл: <a href=\"mailto:info@lussissimi.com\">info@lussissimi.com</a></p><p>Онлайн можете да поръчате по всяко време.</p>",
             "width": "100%",
             "max_width": "narrow",
             "alignment": "center",
