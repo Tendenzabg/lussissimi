@@ -198,6 +198,14 @@
                 "review_iccwE4"
               ]
             },
+            "bb_delivery_choice": {
+              "type": "custom-liquid",
+              "name": "Текст: избор на доставка",
+              "settings": {
+                "custom_liquid": "{% render 'delivery-choice-note' %}"
+              },
+              "blocks": {}
+            },
             "bb_promo_ship": {
               "type": "custom-liquid",
               "name": "Промо безплатна доставка",
@@ -900,6 +908,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "bb_delivery_choice",
             "bb_trust",
             "bb_intro",
             "text_aEtTtq",

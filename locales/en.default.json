@@ -163,6 +163,7 @@
     }
   },
   "content": {
+    "delivery_choice": "Delivery to an office, locker or address. You choose after entering your address.",
     "free_shipping_remaining": "Add {{ amount }} more for free shipping",
     "free_shipping_unlocked": "You have free shipping!",
     "free_shipping_label": "Progress towards free shipping",
