@@ -1,0 +1,179 @@
+{%- comment -%}
+  Lussissimi: scent finder (December 2026).
+  Step 1: for whom. Step 2: scent family. Each family links to the collection
+  with the "Ароматно семейство" filter already applied.
+  Works without JavaScript: the radio buttons show the matching list through CSS.
+{%- endcomment -%}
+
+{%- liquid
+  assign is_en = false
+  if request.locale.iso_code == 'en'
+    assign is_en = true
+  endif
+
+  assign genders = 'zheni,mazhe,uniseks' | split: ','
+
+  if is_en
+    assign title = 'Find your scent'
+    assign intro = 'Two quick choices take you to the perfumes that suit you.'
+    assign step_one = 'Who is the perfume for?'
+    assign step_two = 'Which scents do you like?'
+  else
+    assign title = 'Открий своя аромат'
+    assign intro = 'С два избора стигате до подходящите парфюми.'
+    assign step_one = 'За кого е парфюмът?'
+    assign step_two = 'Какви аромати харесвате?'
+  endif
+-%}
+
+<div class="lsx-finder">
+  <h1 class="lsx-finder__title">{{ title }}</h1>
+  <p class="lsx-finder__intro">{{ intro }}</p>
+
+  <fieldset class="lsx-finder__step">
+    <legend class="lsx-finder__heading">1. {{ step_one }}</legend>
+    <div class="lsx-finder__genders">
+      {%- for gender in genders -%}
+        {%- liquid
+          case gender
+            when 'zheni'
+              assign label = 'Жена'
+              assign label_en = 'Woman'
+            when 'mazhe'
+              assign label = 'Мъж'
+              assign label_en = 'Man'
+            else
+              assign label = 'Унисекс'
+              assign label_en = 'Unisex'
+          endcase
+          if is_en
+            assign label = label_en
+          endif
+        -%}
+        <label class="lsx-finder__gender">
+          <input
+            type="radio"
+            name="lsx-finder-gender"
+            value="{{ gender }}"
+            {% if forloop.first %}
+              checked
+            {% endif %}
+          >
+          <span>{{ label }}</span>
+        </label>
+      {%- endfor -%}
+    </div>
+  </fieldset>
+
+  <h2 class="lsx-finder__heading">2. {{ step_two }}</h2>
+
+  {%- for gender in genders -%}
+    {%- liquid
+      case gender
+        when 'zheni'
+          assign target = collections['damski-parfyumi']
+          assign families = 'floralen,orientalski,darvesen,plodov,tsitrus,aromaten,gurman,svezh' | split: ','
+          assign all_label = 'Виж всички дамски парфюми'
+          assign all_label_en = 'See all women’s perfumes'
+        when 'mazhe'
+          assign target = collections['mazhki-parfyumi']
+          assign families = 'darvesen,aromaten,orientalski,tsitrus,floralen,pikanten,svezh,plodov' | split: ','
+          assign all_label = 'Виж всички мъжки парфюми'
+          assign all_label_en = 'See all men’s perfumes'
+        else
+          assign target = collections['uniseks-i-luks']
+          assign families = 'orientalski,darvesen,floralen,tsitrus,aromaten,plodov' | split: ','
+          assign all_label = 'Виж всички унисекс парфюми'
+          assign all_label_en = 'See all unisex perfumes'
+      endcase
+      if is_en
+        assign all_label = all_label_en
+      endif
+    -%}
+    <div class="lsx-finder__panel lsx-finder__panel--{{ gender }}">
+      <ul class="lsx-finder__families" role="list">
+        {%- for family in families -%}
+          {%- liquid
+            case family
+              when 'floralen'
+                assign row = '26181::Флорален::роза, жасмин и други цветя::Floral::rose, jasmine and other flowers'
+              when 'orientalski'
+                assign row = '26190::Ориенталски::топъл, с ванилия и амбра::Oriental::warm, with vanilla and amber'
+              when 'darvesen'
+                assign row = '26194::Дървесен::кедър, сандалово дърво::Woody::cedar, sandalwood'
+              when 'plodov'
+                assign row = '26184::Плодов::ябълка, праскова, горски плодове::Fruity::apple, peach, berries'
+              when 'tsitrus'
+                assign row = '26178::Цитрус::лимон, бергамот, портокал::Citrus::lemon, bergamot, orange'
+              when 'aromaten'
+                assign row = '26175::Ароматен::лавандула и билки::Aromatic::lavender and herbs'
+              when 'gurman'
+                assign row = '26185::Гурман::сладък, като десерт::Gourmand::sweet, like a dessert'
+              when 'svezh'
+                assign row = '26183::Свеж::лек и чист::Fresh::light and clean'
+              when 'pikanten'
+                assign row = '26193::Пикантен::пипер, канела, кардамон::Spicy::pepper, cinnamon, cardamom'
+            endcase
+            assign parts = row | split: '::'
+            assign value = 'gid://shopify/TaxonomyValue/' | append: parts[0] | url_encode
+            assign name = parts[1]
+            assign hint = parts[2]
+            if is_en
+              assign name = parts[3]
+              assign hint = parts[4]
+            endif
+          -%}
+          <li>
+            <a
+              class="lsx-finder__family"
+              href="{{ target.url }}?filter.v.t.shopify.olfactory-family={{ value }}"
+            >
+              <span class="lsx-finder__name">{{ name }}</span>
+              <span class="lsx-finder__hint">{{ hint }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <a class="lsx-finder__all" href="{{ target.url }}">{{ all_label }}</a>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% style %}
+  .lsx-finder { box-sizing: border-box; max-width: 960px; margin-inline: auto; padding: clamp(32px, 5vw, 64px) var(--page-margin, 16px) clamp(56px, 8vw, 104px); color: #000; }
+  .lsx-finder__title { margin: 0 0 8px; text-align: center; }
+  .lsx-finder__intro { margin: 0 0 32px; text-align: center; }
+  .lsx-finder__step { margin: 0 0 32px; padding: 0; border: 0; min-width: 0; }
+  .lsx-finder__heading { text-transform: none; letter-spacing: normal; margin: 0 0 14px; padding: 0; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .lsx-finder__genders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .lsx-finder__gender { position: relative; display: block; cursor: pointer; }
+  .lsx-finder__gender input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .lsx-finder__gender span { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 8px; border: 1px solid #000; font-size: 16px; }
+  .lsx-finder__gender input:checked + span { background: #861734; border-color: #861734; color: #fff; }
+  .lsx-finder__gender input:focus-visible + span { outline: 2px solid #861734; outline-offset: 3px; }
+  .lsx-finder__panel { display: none; }
+  .lsx-finder:has(input[value='zheni']:checked) .lsx-finder__panel--zheni,
+  .lsx-finder:has(input[value='mazhe']:checked) .lsx-finder__panel--mazhe,
+  .lsx-finder:has(input[value='uniseks']:checked) .lsx-finder__panel--uniseks { display: block; }
+  @supports not selector(:has(*)) { .lsx-finder__panel { display: block; margin-bottom: 32px; } .lsx-finder__step { display: none; } }
+  .lsx-finder__families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .lsx-finder__family { display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; height: 100%; min-height: 84px; padding: 14px; background: #f2f2f2; border: 1px solid #f2f2f2; color: #000; text-decoration: none; }
+  .lsx-finder__family:hover { border-color: #861734; }
+  .lsx-finder__family:focus-visible, .lsx-finder__all:focus-visible { outline: 2px solid #861734; outline-offset: 2px; }
+  .lsx-finder__name { font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .lsx-finder__hint { font-size: 14px; line-height: 1.35; }
+  .lsx-finder__all { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 20px; color: #861734; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 750px) { .lsx-finder__families { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .lsx-finder__genders { gap: 12px; } }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Lussissimi: избор аромат",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Lussissimi: избор аромат"
+    }
+  ]
+}
+{% endschema %}
