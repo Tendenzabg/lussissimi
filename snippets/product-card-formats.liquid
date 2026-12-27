@@ -161,6 +161,8 @@
   /* Below the price: touch devices, where there is no hover. */
   @media (hover: none), (max-width: 749px) {
     .bb-cardbuy--inline {
+      /* Keep the buttons of one row level when titles have a different number of lines. */
+      margin-block-start: auto;
       display: block;
       position: relative;
       z-index: var(--layer-raised);
