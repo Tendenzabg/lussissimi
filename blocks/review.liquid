@@ -76,7 +76,7 @@
     </svg>
     <div
       class="rating"
-      style="--star-size: calc(var(--font-{{ block_settings.type_preset }}--size) * 1.1);"
+      style="--star-size: calc(var(--font-{{ block_settings.type_preset }}--size) * 1.1);{% if links_to_reviews %} --star-fill-color: #c7a32c; --star-fill-color-rgb: 199 163 44;{% endif %}"
       aria-label="{{ 'accessibility.rating' | t: rating: rating }}"
     >
       {% if block_settings.stars_style == 'single' %}
