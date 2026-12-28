@@ -110,8 +110,8 @@
               "blocks": {
                 "sku_i8hD9n": {
                   "type": "sku",
-                  "disabled": true,
                   "name": "t:names.product_sku",
+                  "disabled": true,
                   "settings": {
                     "type_preset": "",
                     "width": "100%",
@@ -198,14 +198,6 @@
                 "price_tVjtKg",
                 "review_iccwE4"
               ]
-            },
-            "bb_delivery_choice": {
-              "type": "custom-liquid",
-              "name": "Текст: избор на доставка",
-              "settings": {
-                "custom_liquid": "{% render 'purchase-assurance' %}"
-              },
-              "blocks": {}
             },
             "bb_promo_ship": {
               "type": "custom-liquid",
@@ -318,6 +310,14 @@
                 }
               },
               "block_order": []
+            },
+            "bb_delivery_choice": {
+              "type": "custom-liquid",
+              "name": "Текст: избор на доставка",
+              "settings": {
+                "custom_liquid": "{% render 'purchase-assurance' %}"
+              },
+              "blocks": {}
             },
             "bb_trust": {
               "type": "group",
@@ -735,6 +735,14 @@
               },
               "blocks": {}
             },
+            "bb_pack_dims": {
+              "type": "custom-liquid",
+              "name": "Размери с опаковка",
+              "settings": {
+                "custom_liquid": "{%- assign bb_pd = product.metafields.custom.package_dimensions.value -%}{%- if bb_pd != blank -%}<p class=\"bb-packdims\" style=\"margin:0;font-size:.875rem\">{% if request.locale.iso_code == 'en' %}<strong>Dimensions with packaging</strong> (W × H × D): {{ bb_pd | escape }}{% else %}<strong>Размери с опаковка</strong> (Ш × В × Д): {{ bb_pd | replace: 'mm', 'мм' | escape }}{% endif %}</p>{%- endif -%}"
+              },
+              "blocks": {}
+            },
             "bb_accordion": {
               "type": "accordion",
               "settings": {
@@ -767,7 +775,7 @@
                     "t": {
                       "type": "custom-liquid",
                       "settings": {
-                        "custom_liquid": "{%- assign bb_top = product.metafields.custom.top_notes.value -%}{%- assign bb_heart = product.metafields.custom.heart_notes.value -%}{%- assign bb_base = product.metafields.custom.base_notes.value -%}{%- if bb_top != blank or bb_heart != blank or bb_base != blank -%}<ul style='list-style:none;padding:0;margin:0;display:grid;gap:.5rem'>{%- if bb_top != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Top notes:{%- else -%}Върхови нотки:{%- endif -%}</strong> {%- capture bb_top_t -%}{%- for n in bb_top -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_top_t }}</li>{%- endif -%}{%- if bb_heart != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Heart notes:{%- else -%}Сърдечни нотки:{%- endif -%}</strong> {%- capture bb_heart_t -%}{%- for n in bb_heart -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_heart_t }}</li>{%- endif -%}{%- if bb_base != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Base notes:{%- else -%}Базови нотки:{%- endif -%}</strong> {%- capture bb_base_t -%}{%- for n in bb_base -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_base_t }}</li>{%- endif -%}</ul>{%- endif -%}"
+                        "custom_liquid": "{%- assign bb_top = product.metafields.custom.top_notes.value -%}{%- assign bb_heart = product.metafields.custom.heart_notes.value -%}{%- assign bb_base = product.metafields.custom.base_notes.value -%}{%- if bb_top != blank or bb_heart != blank or bb_base != blank -%}<ul style='list-style:none;padding:0;margin:0;display:grid;gap:.5rem'>{%- if bb_top != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Top notes:{%- else -%}Върхови нотки: {%- endif -%}</strong> {%- capture bb_top_t -%}{%- for n in bb_top -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_top_t }}</li>{%- endif -%}{%- if bb_heart != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Heart notes:{%- else -%}Сърдечни нотки: {%- endif -%}</strong> {%- capture bb_heart_t -%}{%- for n in bb_heart -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_heart_t }}</li>{%- endif -%}{%- if bb_base != blank -%}<li><strong>{%- if request.locale.iso_code == 'en' -%}Base notes:{%- else -%}Базови нотки: {%- endif -%}</strong> {%- capture bb_base_t -%}{%- for n in bb_base -%}{%- render 'bb-tr', text: n -%}{%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}{{ bb_base_t }}</li>{%- endif -%}</ul>{%- endif -%}"
                       },
                       "blocks": {}
                     }
@@ -886,14 +894,6 @@
                 "a2",
                 "a3"
               ]
-            },
-            "bb_pack_dims": {
-              "type": "custom-liquid",
-              "name": "Размери с опаковка",
-              "settings": {
-                "custom_liquid": "{%- assign bb_pd = product.metafields.custom.package_dimensions.value -%}{%- if bb_pd != blank -%}<p class=\"bb-packdims\" style=\"margin:0;font-size:.875rem\">{% if request.locale.iso_code == 'en' %}<strong>Dimensions with packaging</strong> (W × H × D): {{ bb_pd | escape }}{% else %}<strong>Размери с опаковка</strong> (Ш × В × Д): {{ bb_pd | replace: 'mm', 'мм' | escape }}{% endif %}</p>{%- endif -%}"
-              },
-              "blocks": {}
             },
             "bb_techsheet": {
               "type": "custom-liquid",
@@ -1056,6 +1056,7 @@
       ],
       "name": "t:names.product_recommendations",
       "settings": {
+        "same_category": true,
         "product": "{{ closest.product }}",
         "recommendation_type": "related",
         "layout_type": "grid",
