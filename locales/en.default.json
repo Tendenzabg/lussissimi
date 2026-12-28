@@ -264,6 +264,7 @@
     "remove_one_item_confirmation": "Remove 1 item from your cart?",
     "reviews": "reviews",
     "reviews_one": "review",
+    "size_choice_note": "{{ small }} ml is handy for your bag or to try the scent. {{ large }} ml costs about {{ percent }}% less per ml.",
     "product_card_refill": "refill",
     "read_more": "Read more...",
     "search_input_label": "Search",

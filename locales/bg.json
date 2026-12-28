@@ -140,6 +140,7 @@
     "free_shipping_label": "Напредък към безплатна доставка",
     "reviews": "мнения",
     "reviews_one": "мнение",
+    "size_choice_note": "{{ small }} мл е удобен за чантата или за проба. {{ large }} мл излиза с около {{ percent }}% по-евтино на милилитър.",
     "product_card_refill": "пълнител",
     "language": "Език",
     "localization_region_and_language": "Регион и език",

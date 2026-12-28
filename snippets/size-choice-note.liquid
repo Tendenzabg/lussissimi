@@ -1,0 +1,75 @@
+{%- doc -%}
+  One line that helps choose between the smallest and the largest bottle of the same perfume.
+  Refills are ignored. Shown only when the larger bottle really is cheaper per ml.
+
+  @param {product} product - The product of the page
+
+  @example
+  {% render 'size-choice-note', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign small_ml = 0
+  assign large_ml = 0
+  assign sizes = product.metafields.custom.other_formats.value
+  if sizes != blank
+    for size in sizes
+      assign size_ml = size.metafields.custom.size_ml.value | plus: 0
+      if size.metafields.custom.is_refill.value or size_ml == 0
+        continue
+      endif
+      if small_ml == 0 or size_ml < small_ml
+        assign small_ml = size_ml
+        assign small_price = size.price
+      endif
+      if size_ml > large_ml
+        assign large_ml = size_ml
+        assign large_price = size.price
+      endif
+    endfor
+  else
+    assign other = product.metafields.custom.other_format.value
+    if other != blank
+      assign current_ml = product.metafields.custom.size_ml.value | plus: 0
+      assign other_ml = other.metafields.custom.size_ml.value | plus: 0
+      assign has_refill = false
+      if product.metafields.custom.is_refill.value or other.metafields.custom.is_refill.value
+        assign has_refill = true
+      endif
+      if has_refill == false and current_ml > 0 and other_ml > 0
+        if current_ml < other_ml
+          assign small_ml = current_ml
+          assign small_price = product.price
+          assign large_ml = other_ml
+          assign large_price = other.price
+        else
+          assign small_ml = other_ml
+          assign small_price = other.price
+          assign large_ml = current_ml
+          assign large_price = product.price
+        endif
+      endif
+    endif
+  endif
+
+  assign saving = 0
+  if small_ml > 0 and large_ml > small_ml and small_price > 0
+    assign small_unit = small_price | times: 1.0 | divided_by: small_ml
+    assign large_unit = large_price | times: 1.0 | divided_by: large_ml
+    assign saving = small_unit | minus: large_unit | times: 100.0 | divided_by: small_unit | round
+  endif
+-%}
+
+{%- if saving >= 5 -%}
+  <p class="size-choice-note">
+    {{ 'content.size_choice_note' | t: small: small_ml, large: large_ml, percent: saving }}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .size-choice-note {
+    margin: var(--margin-xs, 0.5rem) 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+{% endstylesheet %}

@@ -2,6 +2,7 @@
 
 {% liquid
   assign block_settings = block.settings
+  assign page_product_id = product.id
   assign product = closest.product
   assign rating = product.metafields.reviews.rating.value.rating
   assign scale_max = product.metafields.reviews.rating.value.scale_max
@@ -42,10 +43,16 @@
     assign decimal_rounded = decimal_rating | ceil
 
     assign svg_filled_stars = rating | floor | plus: decimal_rounded
+
+    # On the product page the stars jump to the reviews at the bottom.
+    assign links_to_reviews = false
+    if request.page_type == 'product' and page_product_id == product.id
+      assign links_to_reviews = true
+    endif
   %}
 
-  <div
-    class="rating-wrapper rating-wrapper-{{ block.id }} justify-{{ block_settings.alignment }} size-style"
+  <{% if links_to_reviews %}a href="#judgeme_product_reviews"{% else %}div{% endif %}
+    class="rating-wrapper{% if links_to_reviews %} rating-wrapper--link{% endif %} rating-wrapper-{{ block.id }} justify-{{ block_settings.alignment }} size-style"
     style="{% render 'size-style', settings: block_settings %}"
     {{ block.shopify_attributes }}
   >
@@ -112,7 +119,7 @@
         {%- endif -%}
       </p>
     {%- endif -%}
-  </div>
+  </{% if links_to_reviews %}a{% else %}div{% endif %}>
 {%- endif -%}
 
 {% stylesheet %}
@@ -129,6 +136,20 @@
   .rating {
     display: flex;
     align-items: center;
+  }
+
+  .rating-wrapper--link {
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .rating-wrapper--link .rating-count {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  #judgeme_product_reviews {
+    scroll-margin-top: 6rem;
   }
 
   .rating-wrapper.justify-right {
