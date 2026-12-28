@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.59 — 2026-12-26
+- Snapshot del tema online `lussissimi/claude/theme-v1.58` (MAIN, 214672507225), dopo la pubblicazione delle 14:33 UTC.
+- Percentuale di sconto (es. -31%) accanto al prezzo barrato nella scheda prodotto e in alto a sinistra sulla foto nelle card (`snippets/price.liquid`, `blocks/_product-card-gallery.liquid`, `assets/lussissimi-theme.css`, `content.price_discount` in `locales/bg.json` e `en.default.json`).
+- Collezioni su mobile (fino a 749 px): nascosta la scritta «Разпродажба» sulle card; restano la percentuale e «Изчерпано» (`assets/lussissimi-theme.css`).
+- Nomi inglesi di oltre 300 voci in più, soprattutto note olfattive (`snippets/bb-tr.liquid`).
+- Nuovo template `product.original-cosmetics.json` per la cosmetica originale; annunci e testi alternativi estesi a questo template (`blocks/_announcement.liquid`, `snippets/text.liquid`).
+- `docs/backup-v1.59/`: copia di riferimento dei 7 menu e delle regole delle 55 collezioni, con i marchi aggiunti il 26/12: Bvlgari, Givenchy, Guerlain, Hermes, Hugo Boss, Issey Miyake, Kenzo, Prada (non fanno parte del tema).
+- Verifica: 499 file del tema confrontati (md5) con Shopify: identici; in `product.original-cosmetics.json` cambia solo il commento iniziale che Shopify aggiunge su GitHub. Theme Check non disponibile.
+
 ## v1.58 — 2026-12-24
 - Snapshot del tema online `lussissimi/claude/theme-v1.57` (MAIN, 214607069529), dopo la pubblicazione delle 13:22 UTC.
 - Pagina «Марки»: indice A–Z dei marchi (`sections/lussissimi-brands.liquid`, `templates/page.marki.json`); home aggiornata (`templates/index.json`). Online dal 23/12.
