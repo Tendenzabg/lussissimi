@@ -1,0 +1,2613 @@
+[
+  {
+    "id": "gid://shopify/Collection/717464043865",
+    "handle": "frontpage",
+    "title": "Начална страница",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "AMPHERA"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/717485932889",
+    "handle": "damski-parfyumi",
+    "title": "Дамски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "жени"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 343
+  },
+  {
+    "id": "gid://shopify/Collection/717485965657",
+    "handle": "mazhki-parfyumi",
+    "title": "Мъжки парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "мъже"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 305
+  },
+  {
+    "id": "gid://shopify/Collection/717485998425",
+    "handle": "uniseks-i-luks",
+    "title": "Унисекс и Лукс",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "унисекс"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 149
+  },
+  {
+    "id": "gid://shopify/Collection/717486031193",
+    "handle": "bestselari",
+    "title": "Бестселъри",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "бестселър"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 71
+  },
+  {
+    "id": "gid://shopify/Collection/717691060569",
+    "handle": "kalafi-za-dzhobni-parfyumi",
+    "title": "Калъфи за джобни парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ALL",
+        "relation": "EQUALS",
+        "values": [
+          "Калъф за парфюм"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 12
+  },
+  {
+    "id": "gid://shopify/Collection/723243598169",
+    "handle": "grija-za-liceto",
+    "title": "Грижа за лицето",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грижа за лицето"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 117
+  },
+  {
+    "id": "gid://shopify/Collection/723243630937",
+    "handle": "grija-za-kosata",
+    "title": "Грижа за косата",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грижа за косата"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 18
+  },
+  {
+    "id": "gid://shopify/Collection/723273711961",
+    "handle": "aromati",
+    "title": "Аромати",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ALL",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 800
+  },
+  {
+    "id": "gid://shopify/Collection/723277185369",
+    "handle": "krasota",
+    "title": "Красота",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Грим",
+          "Грижа за лицето",
+          "Грижа за косата",
+          "Грижа за тялото",
+          "Грижа за устните",
+          "Грижа за устната кухина",
+          "Дезодорант"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 411
+  },
+  {
+    "id": "gid://shopify/Collection/726098968921",
+    "handle": "grim",
+    "title": "Грим",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грим"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 89
+  },
+  {
+    "id": "gid://shopify/Collection/744217248089",
+    "handle": "detski-parfyumi",
+    "title": "Детска козметика и парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "деца"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/744217641305",
+    "handle": "beauty-zone",
+    "title": "Beauty zone",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ANY",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "грим"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "почистване на лице"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 106
+  },
+  {
+    "id": "gid://shopify/Collection/744401699161",
+    "handle": "anti-age",
+    "title": "Anti age",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ANY",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "anti-age"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 27
+  },
+  {
+    "id": "gid://shopify/Collection/745366552921",
+    "handle": "originalni-parfyumi",
+    "title": "Оригинални парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "Оригинални парфюми",
+          "арабски парфюми",
+          "дизайнерски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 661
+  },
+  {
+    "id": "gid://shopify/Collection/745366618457",
+    "handle": "arabski-parfyumi",
+    "title": "Арабски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "арабски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 19
+  },
+  {
+    "id": "gid://shopify/Collection/745366651225",
+    "handle": "dizaynerski-parfyumi",
+    "title": "Дизайнерски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "дизайнерски парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 628
+  },
+  {
+    "id": "gid://shopify/Collection/745366683993",
+    "handle": "armaf",
+    "title": "Armaf",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Armaf"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 5
+  },
+  {
+    "id": "gid://shopify/Collection/745366716761",
+    "handle": "carolina-herrera",
+    "title": "Carolina Herrera",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Carolina Herrera"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745366749529",
+    "handle": "dior",
+    "title": "Dior",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Dior"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 22
+  },
+  {
+    "id": "gid://shopify/Collection/745366782297",
+    "handle": "emporio-armani",
+    "title": "Emporio Armani",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Emporio Armani"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366815065",
+    "handle": "jean-paul-gaultier",
+    "title": "Jean Paul Gaultier",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Jean Paul Gaultier"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 47
+  },
+  {
+    "id": "gid://shopify/Collection/745366847833",
+    "handle": "jimmy-choo",
+    "title": "Jimmy Choo",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Jimmy Choo"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 9
+  },
+  {
+    "id": "gid://shopify/Collection/745366880601",
+    "handle": "lancome",
+    "title": "Lancôme",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lancôme"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745366913369",
+    "handle": "lattafa",
+    "title": "Lattafa",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lattafa"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 6
+  },
+  {
+    "id": "gid://shopify/Collection/745366946137",
+    "handle": "montblanc",
+    "title": "Montblanc",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Montblanc"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 26
+  },
+  {
+    "id": "gid://shopify/Collection/745366978905",
+    "handle": "rabanne",
+    "title": "Rabanne",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Rabanne"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 4
+  },
+  {
+    "id": "gid://shopify/Collection/745367011673",
+    "handle": "versace",
+    "title": "Versace",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Versace"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 66
+  },
+  {
+    "id": "gid://shopify/Collection/745367044441",
+    "handle": "yves-saint-laurent",
+    "title": "Yves Saint Laurent",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Yves Saint Laurent"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 62
+  },
+  {
+    "id": "gid://shopify/Collection/745368289625",
+    "handle": "afnan",
+    "title": "Afnan",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Afnan"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745368322393",
+    "handle": "xerjoff",
+    "title": "Xerjoff",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Xerjoff"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745368355161",
+    "handle": "montale",
+    "title": "Montale",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Montale"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745368387929",
+    "handle": "tom-ford",
+    "title": "Tom Ford",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Tom Ford"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 92
+  },
+  {
+    "id": "gid://shopify/Collection/745368420697",
+    "handle": "nishovi-parfyumi",
+    "title": "Нишови парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ALL",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "нишови парфюми"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 14
+  },
+  {
+    "id": "gid://shopify/Collection/745368453465",
+    "handle": "nasomatto",
+    "title": "Nasomatto",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Nasomatto"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745368486233",
+    "handle": "gucci",
+    "title": "Gucci",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Gucci"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745369502041",
+    "handle": "grija-za-tyaloto",
+    "title": "Грижа за тялото",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Грижа за тялото"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 132
+  },
+  {
+    "id": "gid://shopify/Collection/745369534809",
+    "handle": "aromati-za-doma",
+    "title": "Аромати за дома",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Ароматизатор за дома"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 20
+  },
+  {
+    "id": "gid://shopify/Collection/745383919961",
+    "handle": "al-haramain",
+    "title": "Al Haramain",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Al Haramain"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745383952729",
+    "handle": "french-avenue",
+    "title": "French Avenue",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "French Avenue"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745383985497",
+    "handle": "maison-alhambra",
+    "title": "Maison Alhambra",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Maison Alhambra"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745384018265",
+    "handle": "rasasi",
+    "title": "Rasasi",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Rasasi"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745384051033",
+    "handle": "chogan",
+    "title": "Chogan",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Chogan"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 230
+  },
+  {
+    "id": "gid://shopify/Collection/745384083801",
+    "handle": "marki",
+    "title": "Марки",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Afnan",
+          "Al Haramain",
+          "Armaf",
+          "Bvlgari",
+          "Carolina Herrera",
+          "Cartier",
+          "Chanel",
+          "Chogan",
+          "Dior",
+          "Emporio Armani",
+          "French Avenue",
+          "Givenchy",
+          "Gucci",
+          "Guerlain",
+          "Hermes",
+          "Hugo Boss",
+          "Issey Miyake",
+          "Jean Paul Gaultier",
+          "Jimmy Choo",
+          "Kenzo",
+          "Lancôme",
+          "Lattafa",
+          "Maison Alhambra",
+          "Montale",
+          "Montblanc",
+          "Nasomatto",
+          "Prada",
+          "Rabanne",
+          "Rasasi",
+          "Salvatore Ferragamo",
+          "Shiseido",
+          "Tom Ford",
+          "Trussardi",
+          "Valentino",
+          "Versace",
+          "Xerjoff",
+          "Yves Saint Laurent"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "additionalSources": [
+      {
+        "targetType": "PRODUCTS",
+        "matchType": "ALL",
+        "conditions": [
+          {
+            "field": "productVendor",
+            "matchType": "ANY",
+            "relation": "EQUALS",
+            "values": [
+              "Ariana Grande",
+              "Benefit",
+              "Biotherm",
+              "Britney Spears",
+              "Calvin Klein",
+              "Carven",
+              "CeraVe",
+              "Chique",
+              "Clarins",
+              "Clinique",
+              "Collistar",
+              "Coty",
+              "Cristiano Ronaldo",
+              "Cuba",
+              "DKNY",
+              "Davidoff",
+              "Elie Saab",
+              "Elizabeth Arden",
+              "Embryolisse",
+              "Estée Lauder",
+              "Giorgio Armani",
+              "Grace Cole",
+              "Guess",
+              "Jo Malone",
+              "Joico",
+              "Khadlaj",
+              "Kylie Cosmetics",
+              "L'Oréal Paris",
+              "La Mer",
+              "Lancaster",
+              "Lanvin",
+              "MAC",
+              "Moroccanoil",
+              "Moschino",
+              "Murad",
+              "Nuxe",
+              "Paris Corner",
+              "Pupa",
+              "Rituals",
+              "RoC",
+              "Sensai",
+              "Sol de Janeiro",
+              "Swiss Arabian",
+              "Tiziana Terenzi",
+              "Victoria's Secret"
+            ]
+          }
+        ],
+        "handpickedProducts": []
+      }
+    ],
+    "productsCount": 1239
+  },
+  {
+    "id": "gid://shopify/Collection/745450504537",
+    "handle": "originalni-damski-parfyumi",
+    "title": "Оригинални дамски парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "арабски парфюми",
+          "дизайнерски парфюми",
+          "нишови парфюми"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "жени"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 282
+  },
+  {
+    "id": "gid://shopify/Collection/745450537305",
+    "handle": "originalni-mazhki-parfyumi",
+    "title": "Оригинални мъжки парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "арабски парфюми",
+          "дизайнерски парфюми",
+          "нишови парфюми"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "мъже"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 264
+  },
+  {
+    "id": "gid://shopify/Collection/745450570073",
+    "handle": "originalni-uniseks-parfyumi",
+    "title": "Оригинални унисекс парфюми",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "арабски парфюми",
+          "дизайнерски парфюми",
+          "нишови парфюми"
+        ]
+      },
+      {
+        "field": "productTag",
+        "matchType": "ANY",
+        "relation": "TAGGED_WITH",
+        "values": [
+          "унисекс"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 115
+  },
+  {
+    "id": "gid://shopify/Collection/745659040089",
+    "handle": "bvlgari",
+    "title": "Bvlgari",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      },
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Bvlgari"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 34
+  },
+  {
+    "id": "gid://shopify/Collection/745660973401",
+    "handle": "guerlain",
+    "title": "Guerlain",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Guerlain"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 33
+  },
+  {
+    "id": "gid://shopify/Collection/745681387865",
+    "handle": "givenchy",
+    "title": "Givenchy",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Givenchy"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 25
+  },
+  {
+    "id": "gid://shopify/Collection/745681420633",
+    "handle": "hermes",
+    "title": "Hermes",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Hermes"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 56
+  },
+  {
+    "id": "gid://shopify/Collection/745681453401",
+    "handle": "hugo-boss",
+    "title": "Hugo Boss",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Hugo Boss"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 50
+  },
+  {
+    "id": "gid://shopify/Collection/745681486169",
+    "handle": "issey-miyake",
+    "title": "Issey Miyake",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Issey Miyake"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 10
+  },
+  {
+    "id": "gid://shopify/Collection/745687646553",
+    "handle": "kenzo",
+    "title": "Kenzo",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Kenzo"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 18
+  },
+  {
+    "id": "gid://shopify/Collection/745689383257",
+    "handle": "prada",
+    "title": "Prada",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Prada"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 27
+  },
+  {
+    "id": "gid://shopify/Collection/745699639641",
+    "handle": "salvatore-ferragamo",
+    "title": "Salvatore Ferragamo",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Salvatore Ferragamo"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 11
+  },
+  {
+    "id": "gid://shopify/Collection/745699672409",
+    "handle": "trussardi",
+    "title": "Trussardi",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Trussardi"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/745699705177",
+    "handle": "valentino",
+    "title": "Valentino",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Valentino"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 22
+  },
+  {
+    "id": "gid://shopify/Collection/745699737945",
+    "handle": "shiseido",
+    "title": "Shiseido",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Shiseido"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 32
+  },
+  {
+    "id": "gid://shopify/Collection/745756197209",
+    "handle": "cartier",
+    "title": "Cartier",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Cartier"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/745756229977",
+    "handle": "chanel",
+    "title": "Chanel",
+    "sortOrder": "BEST_SELLING",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Chanel"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 15
+  },
+  {
+    "id": "gid://shopify/Collection/745875603801",
+    "handle": "ariana-grande",
+    "title": "Ariana Grande",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Ariana Grande"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745875636569",
+    "handle": "benefit",
+    "title": "Benefit",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Benefit"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745875669337",
+    "handle": "biotherm",
+    "title": "Biotherm",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Biotherm"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 22
+  },
+  {
+    "id": "gid://shopify/Collection/745875702105",
+    "handle": "britney-spears",
+    "title": "Britney Spears",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Britney Spears"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745875734873",
+    "handle": "calvin-klein",
+    "title": "Calvin Klein",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Calvin Klein"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 8
+  },
+  {
+    "id": "gid://shopify/Collection/745875767641",
+    "handle": "carven",
+    "title": "Carven",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Carven"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745875800409",
+    "handle": "cerave",
+    "title": "CeraVe",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "CeraVe"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 8
+  },
+  {
+    "id": "gid://shopify/Collection/745875833177",
+    "handle": "chique",
+    "title": "Chique",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Chique"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745875865945",
+    "handle": "clarins",
+    "title": "Clarins",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Clarins"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 28
+  },
+  {
+    "id": "gid://shopify/Collection/745875898713",
+    "handle": "clinique",
+    "title": "Clinique",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Clinique"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 16
+  },
+  {
+    "id": "gid://shopify/Collection/745875931481",
+    "handle": "collistar",
+    "title": "Collistar",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Collistar"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  },
+  {
+    "id": "gid://shopify/Collection/745875964249",
+    "handle": "coty",
+    "title": "Coty",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Coty"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745875997017",
+    "handle": "cristiano-ronaldo",
+    "title": "Cristiano Ronaldo",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Cristiano Ronaldo"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876029785",
+    "handle": "cuba",
+    "title": "Cuba",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Cuba"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876062553",
+    "handle": "dkny",
+    "title": "DKNY",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "DKNY"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876095321",
+    "handle": "davidoff",
+    "title": "Davidoff",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Davidoff"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876128089",
+    "handle": "elie-saab",
+    "title": "Elie Saab",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Elie Saab"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876160857",
+    "handle": "elizabeth-arden",
+    "title": "Elizabeth Arden",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Elizabeth Arden"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876193625",
+    "handle": "embryolisse",
+    "title": "Embryolisse",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Embryolisse"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876226393",
+    "handle": "estee-lauder",
+    "title": "Estée Lauder",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Estée Lauder"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 8
+  },
+  {
+    "id": "gid://shopify/Collection/745876259161",
+    "handle": "giorgio-armani",
+    "title": "Giorgio Armani",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Giorgio Armani"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876291929",
+    "handle": "grace-cole",
+    "title": "Grace Cole",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Grace Cole"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876324697",
+    "handle": "guess",
+    "title": "Guess",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Guess"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876357465",
+    "handle": "jo-malone",
+    "title": "Jo Malone",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Jo Malone"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876390233",
+    "handle": "joico",
+    "title": "Joico",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Joico"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876423001",
+    "handle": "khadlaj",
+    "title": "Khadlaj",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Khadlaj"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876455769",
+    "handle": "kylie-cosmetics",
+    "title": "Kylie Cosmetics",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Kylie Cosmetics"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 10
+  },
+  {
+    "id": "gid://shopify/Collection/745876488537",
+    "handle": "loreal-paris",
+    "title": "L'Oréal Paris",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "L'Oréal Paris"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 5
+  },
+  {
+    "id": "gid://shopify/Collection/745876521305",
+    "handle": "la-mer",
+    "title": "La Mer",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "La Mer"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876554073",
+    "handle": "lancaster",
+    "title": "Lancaster",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lancaster"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/745876586841",
+    "handle": "lanvin",
+    "title": "Lanvin",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Lanvin"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876619609",
+    "handle": "mac",
+    "title": "MAC",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "MAC"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876652377",
+    "handle": "moroccanoil",
+    "title": "Moroccanoil",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Moroccanoil"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 4
+  },
+  {
+    "id": "gid://shopify/Collection/745876685145",
+    "handle": "moschino",
+    "title": "Moschino",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Moschino"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876717913",
+    "handle": "murad",
+    "title": "Murad",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Murad"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 7
+  },
+  {
+    "id": "gid://shopify/Collection/745876750681",
+    "handle": "nuxe",
+    "title": "Nuxe",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Nuxe"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876783449",
+    "handle": "paris-corner",
+    "title": "Paris Corner",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Paris Corner"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 10
+  },
+  {
+    "id": "gid://shopify/Collection/745876816217",
+    "handle": "pupa",
+    "title": "Pupa",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Pupa"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876848985",
+    "handle": "rituals",
+    "title": "Rituals",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Rituals"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 36
+  },
+  {
+    "id": "gid://shopify/Collection/745989144921",
+    "handle": "parfyumi-chogan",
+    "title": "Парфюми Chogan",
+    "sortOrder": "MANUAL",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Chogan"
+        ]
+      },
+      {
+        "field": "productType",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Парфюм"
+        ]
+      }
+    ],
+    "exclusion": {
+      "matchType": "ALL",
+      "conditions": [
+        {
+          "field": "productTag",
+          "matchType": "ANY",
+          "relation": "TAGGED_WITH",
+          "values": [
+            "друг-размер"
+          ]
+        }
+      ]
+    },
+    "handpickedProducts": [],
+    "productsCount": 139
+  },
+  {
+    "id": "gid://shopify/Collection/745877045593",
+    "handle": "victorias-secret",
+    "title": "Victoria's Secret",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Victoria's Secret"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 31
+  },
+  {
+    "id": "gid://shopify/Collection/745877012825",
+    "handle": "tiziana-terenzi",
+    "title": "Tiziana Terenzi",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Tiziana Terenzi"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 2
+  },
+  {
+    "id": "gid://shopify/Collection/745876980057",
+    "handle": "swiss-arabian",
+    "title": "Swiss Arabian",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Swiss Arabian"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876947289",
+    "handle": "sol-de-janeiro",
+    "title": "Sol de Janeiro",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Sol de Janeiro"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 10
+  },
+  {
+    "id": "gid://shopify/Collection/745876914521",
+    "handle": "sensai",
+    "title": "Sensai",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "Sensai"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 1
+  },
+  {
+    "id": "gid://shopify/Collection/745876881753",
+    "handle": "roc",
+    "title": "RoC",
+    "sortOrder": "MOST_RELEVANT",
+    "targetType": "PRODUCTS",
+    "matchType": "ALL",
+    "conditions": [
+      {
+        "field": "productVendor",
+        "matchType": "ANY",
+        "relation": "EQUALS",
+        "values": [
+          "RoC"
+        ]
+      }
+    ],
+    "handpickedProducts": [],
+    "productsCount": 3
+  }
+]

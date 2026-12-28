@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.60 — 2026-12-28
+- Snapshot del tema online `lussissimi/claude/theme-v1.58` (MAIN, 214672507225), dopo la pubblicazione delle 21:42 UTC. Raccoglie tutte le pubblicazioni dal 26/12 (dopo la v1.59) al 28/12.
+- Home: «Разгледай ароматите» porta a «Парфюми Chogan» (`parfyumi-chogan`); nuovo ordine delle sezioni; nuova pagina «Открий своя аромат» (`sections/lussissimi-finder.liquid`, `templates/page.otkriy-aromat.json`).
+- Ricerca per marca, anche in cirillico: prima i prodotti originali del marchio, nei risultati e nei suggerimenti (`snippets/search-brand.liquid`, `sections/search-results.liquid`, `sections/predictive-search.liquid`).
+- Card: note olfattive sotto il nome (`snippets/card-notes.liquid`), «пълнител» al posto di ↻, pulsanti allineati; su mobile «Разпродажба» nascosta ovunque; l'etichetta ora è «Намаление».
+- Scheda prodotto: consegna, pagamento e resi sotto il pulsante d'acquisto (`snippets/purchase-assurance.liquid`), nota sulla scelta del formato (`snippets/size-choice-note.liquid`), «Размери с опаковка», stelle che portano alle recensioni, barra d'acquisto mobile visibile da subito.
+- Spedizione gratuita: annunci e FAQ seguono la promozione e dopo il 31/12 mostrano da soli la soglia (`snippets/free-shipping-promo-active.liquid`, `snippets/promo-free-shipping.liquid`).
+- Testi: tolto «Спиди» da home, footer, annunci e schede prodotto; in bulgaro carrello, 404 e contatti (con telefono, orario ed email); altre note olfattive in inglese (`snippets/bb-tr.liquid`).
+- `docs/backup-v1.60/`: copia di riferimento dei 7 menu e delle regole delle 107 collezioni (non fanno parte del tema).
+- Verifica: 507 file del tema confrontati (md5) con Shopify: identici; in `product.original-cosmetics.json` e `page.otkriy-aromat.json` cambia solo il commento iniziale che Shopify aggiunge su GitHub. Theme Check non eseguito.
+
 ## v1.59 — 2026-12-26
 - Snapshot del tema online `lussissimi/claude/theme-v1.58` (MAIN, 214672507225), dopo la pubblicazione delle 14:33 UTC.
 - Percentuale di sconto (es. -31%) accanto al prezzo barrato nella scheda prodotto e in alto a sinistra sulla foto nelle card (`snippets/price.liquid`, `blocks/_product-card-gallery.liquid`, `assets/lussissimi-theme.css`, `content.price_discount` in `locales/bg.json` e `en.default.json`).
