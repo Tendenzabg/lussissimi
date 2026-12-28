@@ -1,0 +1,76 @@
+{%- doc -%}
+  Delivery, payment and returns in one short list, right under the product buy button.
+  Texts: locales, content.assurance_*. The return link opens the store's refund policy.
+
+  @example
+  {% render 'purchase-assurance' %}
+{%- enddoc -%}
+
+{% style %}
+  .purchase-assurance {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .purchase-assurance__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .purchase-assurance__icon {
+    flex: none;
+    box-sizing: content-box;
+    padding: 10px;
+    border-radius: 50%;
+    color: var(--color-primary-button-background);
+    background-color: {{ settings.color_palette.color2 }};
+  }
+
+  .purchase-assurance__text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .purchase-assurance__text strong {
+    display: block;
+  }
+
+  .purchase-assurance__text a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+{% endstyle %}
+
+<ul class="purchase-assurance" role="list">
+  <li class="purchase-assurance__item">
+    {% render 'icon-or-image', icon: 'truck', width: 22, class_name: 'purchase-assurance__icon' %}
+    <p class="purchase-assurance__text">
+      <strong>{{ 'content.assurance_delivery_title' | t }}</strong>
+      {{ 'content.assurance_delivery_text' | t }}
+    </p>
+  </li>
+  <li class="purchase-assurance__item">
+    {% render 'icon-or-image', icon: 'box', width: 22, class_name: 'purchase-assurance__icon' %}
+    <p class="purchase-assurance__text">
+      <strong>{{ 'content.assurance_payment_title' | t }}</strong>
+      {{ 'content.assurance_payment_text' | t }}
+    </p>
+  </li>
+  <li class="purchase-assurance__item">
+    {% render 'icon-or-image', icon: 'return', width: 22, class_name: 'purchase-assurance__icon' %}
+    <p class="purchase-assurance__text">
+      <strong>{{ 'content.assurance_returns_title' | t }}</strong>
+      {{ 'content.assurance_returns_text' | t }}
+      {%- if shop.refund_policy != blank %}
+        <a href="{{ shop.refund_policy.url }}">{{ 'content.assurance_returns_link' | t }}</a>
+      {%- endif %}
+    </p>
+  </li>
+</ul>
