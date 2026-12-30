@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.58 (aggiornamento live) — 2026-12-31
+- Footer: aggiunta la riga «Плащане с банкова карта онлайн» (`sections/footer-group.json`). Theme Check non disponibile.
+
 ## v1.58 — 2026-12-24
 - Snapshot del tema online `lussissimi/claude/theme-v1.57` (MAIN, 214607069529), dopo la pubblicazione delle 13:22 UTC.
 - Pagina «Марки»: indice A–Z dei marchi (`sections/lussissimi-brands.liquid`, `templates/page.marki.json`); home aggiornata (`templates/index.json`). Online dal 23/12.
